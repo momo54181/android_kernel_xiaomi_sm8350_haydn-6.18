@@ -52,7 +52,7 @@
 #include <linux/mutex.h>
 #include <linux/workqueue.h>
 #include <linux/wait.h>
-#include <linux/time.h>
+#include <linux/time64.h>
 #include <linux/jiffies.h>
 #include <linux/fs.h>
 #include <linux/proc_fs.h>
@@ -62,6 +62,7 @@
 #include <linux/kthread.h>
 #include <linux/dma-mapping.h>
 #include <linux/power_supply.h>
+#include <linux/pinctrl/consumer.h>
 #include "focaltech_common.h"
 
 /*****************************************************************************
@@ -147,8 +148,8 @@ struct tp_raw {
 };
 
 struct tp_frame {
-    struct timeval tv0;
-    struct timeval tv;
+    struct timespec64 tv0;
+    struct timespec64 tv;
     char tp_raw[sizeof(struct tp_raw)];
 };
 

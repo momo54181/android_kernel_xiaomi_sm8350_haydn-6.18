@@ -127,5 +127,8 @@ obj-$(CONFIG_CHARGER_QCOM_SMB2)	+= qcom_smbx.o
 obj-$(CONFIG_FUEL_GAUGE_MM8013)	+= mm8013.o
 
 ifeq ($(CONFIG_ARCH_LAHAINA),y)
+obj-$(CONFIG_QTI_BATTERY_CHARGER)	+= qti_battery_charger.o
+obj-$(CONFIG_QTI_BATTERY_CHARGER_ODIN)	+= qti_battery_charger_odin.o
 obj-$(CONFIG_QTI_BATTERY_CHARGER_VENUS) += qti_battery_charger_venus.o
+obj-$(CONFIG_QCOM_POWER_SUPPLY)		+= qcom/
 endif

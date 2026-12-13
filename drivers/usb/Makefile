@@ -9,7 +9,7 @@ obj-$(CONFIG_USB_COMMON)	+= common/
 obj-$(CONFIG_USB)		+= core/
 obj-$(CONFIG_USB_SUPPORT)	+= phy/
 
-ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
+ifeq ($(CONFIG_MACH_XIAOMI_VENUS)$(CONFIG_MACH_XIAOMI_HAYDN),y)
 obj-$(CONFIG_USB_DWC3) += dwc3-lahaina/
 else
 obj-$(CONFIG_USB_DWC3)		+= dwc3/

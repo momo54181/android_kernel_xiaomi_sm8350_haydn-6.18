@@ -70,7 +70,7 @@ obj-$(CONFIG_LOONGSON2_THERMAL)	+= loongson2_thermal.o
 obj-$(CONFIG_THERMAL_CORE_TESTING)	+= testing/
 
 ifeq ($(CONFIG_ARCH_LAHAINA),y)
-ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
+ifeq ($(CONFIG_MACH_XIAOMI_VENUS)$(CONFIG_MACH_XIAOMI_HAYDN),y)
 thermal_sys-$(CONFIG_THERMAL_OF) += thermal_venus.o
 endif
 obj-$(CONFIG_QTI_THERMAL) += mi_thermal_message.o

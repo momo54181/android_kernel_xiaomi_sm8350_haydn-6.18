@@ -21,7 +21,7 @@ qmi_helpers-y	+= qmi_encdec.o qmi_interface.o
 obj-$(CONFIG_QCOM_RAMP_CTRL)	+= ramp_controller.o
 obj-$(CONFIG_QCOM_RMTFS_MEM)	+= rmtfs_mem.o
 obj-$(CONFIG_QCOM_RPM_MASTER_STATS)	+= rpm_master_stats.o
-ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
+ifeq ($(CONFIG_MACH_XIAOMI_VENUS)$(CONFIG_MACH_XIAOMI_HAYDN),y)
 obj-$(CONFIG_QCOM_RPMH) += lahaina-rpmh/
 else
 obj-$(CONFIG_QCOM_RPMH)		+= qcom_rpmh.o
@@ -112,3 +112,4 @@ obj-$(CONFIG_QCOM_QFPROM_SYS) += qfprom-sys.o
 endif
 
 obj-$(CONFIG_MACH_XIAOMI_VENUS) += venus-board.o
+obj-$(CONFIG_MACH_XIAOMI_HAYDN) += venus-board.o

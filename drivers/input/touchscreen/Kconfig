@@ -1449,6 +1449,9 @@ endif
 if INPUT_TOUCHSCREEN
 
 source "drivers/input/touchscreen/fts_spi/Kconfig"
+source "drivers/input/touchscreen/focaltech_spi/Kconfig"
+
+source "drivers/input/touchscreen/focaltech_3658u/Kconfig"
 
 endif
 

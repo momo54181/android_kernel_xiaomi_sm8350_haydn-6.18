@@ -31,7 +31,7 @@
 
 #include <linux/atomic.h>
 #include <linux/delay.h>
-#include <linux/gpio.h>
+#include <linux/pinctrl/consumer.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
@@ -238,14 +238,14 @@ static int request_vreg_gpio(struct fpc1020_data *fpc1020, bool enable)
 
 release_irq_gpio:
 		if (gpio_is_valid(fpc1020->irq_gpio)) {
-			devm_gpio_free(dev, fpc1020->irq_gpio);
+			gpio_free(fpc1020->irq_gpio);
 			fpc1020->irq_gpio = FPC_GPIO_NO_DEFAULT;
 			dev_info(dev, "fpc irq gpio released successfully!\n");
 		}
 
 release_vreg_gpio:
 		if (gpio_is_valid(fpc1020->vdd1v8_gpio)) {
-			devm_gpio_free(dev, fpc1020->vdd1v8_gpio);
+			gpio_free(fpc1020->vdd1v8_gpio);
 			fpc1020->vdd1v8_gpio = FPC_GPIO_NO_DEFAULT;
 			vreg_conf[0].gpio = FPC_GPIO_NO_DEFAULT;
 			dev_info(dev, "fpc vreg gpio released successfully!\n");
@@ -793,7 +793,7 @@ static ssize_t vendor_update(struct device *dev,
 			     struct device_attribute *attr,
 			     const char *buf, size_t count)
 {
-	int rc;
+	int rc = 0;
 	return rc ? rc : count;
 }
 
@@ -920,7 +920,7 @@ static int fpc1020_request_named_gpio(struct fpc1020_data *fpc1020,
 	}
 	*gpio = rc;
 
-	rc = devm_gpio_request(dev, *gpio, label);
+	rc = gpio_request(*gpio, label);
 	if (rc) {
 		dev_err(dev, "failed to request gpio %d\n", *gpio);
 		return FPC_GPIO_REQUEST_FAIL;
@@ -928,7 +928,7 @@ static int fpc1020_request_named_gpio(struct fpc1020_data *fpc1020,
 
 	dev_dbg(dev, "fpc %s <--- %s at %d\n", __func__, label, *gpio);
 
-	return 0;
+	return rc;
 }
 
 #ifndef FPC_DRM_INTERFACE_WA
@@ -1077,7 +1077,7 @@ exit:
 	return rc;
 }
 
-static int fpc1020_remove(struct platform_device *pdev)
+static void fpc1020_remove(struct platform_device *pdev)
 {
 	struct fpc1020_data *fpc1020 = platform_get_drvdata(pdev);
 
@@ -1087,15 +1087,26 @@ static int fpc1020_remove(struct platform_device *pdev)
 	sysfs_remove_group(&pdev->dev.kobj, &attribute_group);
 	mutex_destroy(&fpc1020->lock);
 	wakeup_source_unregister(fpc1020->ttw_wl);
+
+	/* 释放 request_vreg_gpio 请求的 GPIO */
+	if (fpc1020->irq_requested) {
+		devm_free_irq(&pdev->dev, gpio_to_irq(fpc1020->irq_gpio), fpc1020);
+		fpc1020->irq_requested = false;
+	}
+	if (gpio_is_valid(fpc1020->irq_gpio)) {
+		gpio_free(fpc1020->irq_gpio);
+		fpc1020->irq_gpio = FPC_GPIO_NO_DEFAULT;
+	}
+	if (gpio_is_valid(fpc1020->vdd1v8_gpio)) {
+		gpio_free(fpc1020->vdd1v8_gpio);
+		fpc1020->vdd1v8_gpio = FPC_GPIO_NO_DEFAULT;
+	}
+	fpc1020->gpios_requested = false;
+
 	(void)vreg_setup(fpc1020, "vdd_ana", false);
 	(void)reset_gpio_res(fpc1020);
-	/*
-	   (void)vreg_setup(fpc1020, "vdd_io", false);
-	   (void)vreg_setup(fpc1020, "vcc_spi", false);
-	 */
-	dev_info(&pdev->dev, "%s\n", __func__);
 
-	return 0;
+	dev_info(&pdev->dev, "%s\n", __func__);
 }
 
 static struct of_device_id fpc1020_of_match[] = {

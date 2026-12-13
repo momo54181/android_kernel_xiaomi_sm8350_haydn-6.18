@@ -13,7 +13,7 @@ config QCOM_KGSL
 
 config VENUS_POWERINSIGHT_GPU
 	bool "Xiaomi Venus PowerInsight GPU statistics"
-	depends on MACH_XIAOMI_VENUS && QCOM_KGSL
+	depends on (MACH_XIAOMI_VENUS || MACH_XIAOMI_HAYDN) && QCOM_KGSL
 	default y
 	help
 	  Expose the PowerInsight GPU statistics ioctls on /dev/powerinsight.

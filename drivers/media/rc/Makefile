@@ -45,7 +45,7 @@ obj-$(CONFIG_IR_PWM_TX) += pwm-ir-tx.o
 obj-$(CONFIG_IR_REDRAT3) += redrat3.o
 obj-$(CONFIG_IR_SERIAL) += serial_ir.o
 # Venus uses the Xiaomi userspace IR interface and device-tree binding.
-ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
+ifeq ($(CONFIG_MACH_XIAOMI_VENUS)$(CONFIG_MACH_XIAOMI_HAYDN),y)
 obj-$(CONFIG_IR_SPI) += xiaomi/
 else
 obj-$(CONFIG_IR_SPI) += ir-spi.o

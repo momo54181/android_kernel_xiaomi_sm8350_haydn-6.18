@@ -38,7 +38,7 @@
 #include <linux/of_gpio.h>
 #include <linux/of_irq.h>
 #include <linux/times.h>
-#include <linux/time.h>
+#include <linux/time64.h>
 #if defined(CONFIG_FB)
 #include <linux/notifier.h>
 #include <linux/fb.h>
@@ -183,7 +183,7 @@ void fts_irq_disable(void)
 	FTS_FUNC_EXIT();
 }
 
-void fts_irq_disable_sync(void)
+static void fts_irq_disable_sync(void)
 {
 	FTS_FUNC_ENTER();
 
@@ -878,15 +878,9 @@ static int fts_read_raw(struct fts_ts_data *ts_data, u8 *data, u32 datalen)
 	return ret;
 }
 
-static struct timeval get_timeval(const s64 nsec)
+static struct timespec64 get_timeval(const s64 nsec)
 {
-	struct timespec ts = ns_to_timespec(nsec);
-	struct timeval tv;
-
-	tv.tv_sec = ts.tv_sec;
-	tv.tv_usec = (suseconds_t) ts.tv_nsec / 1000;
-
-	return tv;
+	return ns_to_timespec64(nsec);
 }
 
 static irqreturn_t fts_irq_handler(int irq, void *data)
@@ -1691,11 +1685,11 @@ static int tpdbg_release(struct inode *inode, struct file *file)
 }
 
 static const struct file_operations tpdbg_operations = {
-	.owner = THIS_MODULE,
-	.open = tpdbg_open,
-	.read = tpdbg_read,
-	.write = tpdbg_write,
-	.release = tpdbg_release,
+    .open    = tpdbg_open,
+    .read    = tpdbg_read,
+    .write   = tpdbg_write,
+    .release = tpdbg_release,
+    .llseek  = generic_file_llseek, 
 };
 
 static int fts_power_supply_event(struct notifier_block *nb,
@@ -1974,7 +1968,7 @@ static int fts_set_cur_value(int mode, int value)
 
 		fts_update_gamemode_data(fts_data);
 	} else {
-		FTS_ERROR("mode:%d don't support");
+		FTS_ERROR("mode:%d don't support", mode);
 	}
 	return 0;
 }
@@ -1988,7 +1982,7 @@ static int fts_reset_mode(int mode)
 		fts_update_gamemode_data(fts_data);
 		FTS_INFO("game mode reset");
 	} else {
-		FTS_ERROR("mode:%d don't support");
+		FTS_ERROR("mode:%d don't support", mode);
 	}
 	return 0;
 }
@@ -2001,7 +1995,7 @@ static int fts_get_mode_value(int mode, int value_type)
 		value = xiaomi_touch_interfaces.touch_mode[mode][value_type];
 		FTS_INFO("mode:%d, value_type:%d, value:%d", mode, value_type, value);
 	} else {
-		FTS_ERROR("mode:%d don't support");
+		FTS_ERROR("mode:%d don't support", mode);
 	}
 
 	return value;

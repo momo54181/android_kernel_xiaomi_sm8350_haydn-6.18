@@ -40,7 +40,7 @@ obj-$(CONFIG_PKVM_PVIOMMU) += pkvm-pviommu.o
 ifeq ($(CONFIG_ARCH_LAHAINA),y)
 obj-$(CONFIG_QCOM_LAZY_MAPPING) += msm_dma_iommu_mapping.o
 obj-$(CONFIG_IOMMU_IO_PGTABLE_FAST) += io-pgtable-fast.o dma-mapping-fast.o
-ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
+ifeq ($(CONFIG_MACH_XIAOMI_VENUS)$(CONFIG_MACH_XIAOMI_HAYDN),y)
 obj-$(CONFIG_ARM_SMMU) += qcom-arm-smmu-mod.o
 qcom-arm-smmu-mod-objs += arm-smmu.o arm-smmu-impl.o arm-smmu-qcom.o arm-smmu-debug.o
 qcom-arm-smmu-mod-y += qcom-io-pgtable.o

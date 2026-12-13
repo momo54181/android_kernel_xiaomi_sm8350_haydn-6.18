@@ -544,7 +544,7 @@ static const char * const power_supply_usbc_text[] = {
 
 static struct battery_chg_dev *sbcdev ;
 
-int StringToHex(char *str, unsigned char *out, unsigned int *outlen)
+static int StringToHex(char *str, unsigned char *out, unsigned int *outlen)
 {
 	char *p = str;
 	char high = 0, low = 0;
@@ -648,7 +648,7 @@ static int write_ss_auth_prop_id(struct battery_chg_dev *bcdev,
 	req_msg.hdr.opcode = pst->opcode_set;
 	memcpy(req_msg.data, buff, BATTERY_SS_AUTH_DATA_LEN*sizeof(u32));
 
-	pr_debug("psy: prop_id:%d size:%d data[0]:0x%x data[1]:0x%x data[2]:0x%x data[3]:0x%x\n",
+	pr_debug("psy: prop_id:%d size:%zu data[0]:0x%x data[1]:0x%x data[2]:0x%x data[3]:0x%x\n",
 		req_msg.property_id, sizeof(req_msg), req_msg.data[0], req_msg.data[1], req_msg.data[2], req_msg.data[3]);
 
 	return battery_chg_write(bcdev, &req_msg, sizeof(req_msg));
@@ -682,7 +682,7 @@ static int write_verify_digest_prop_id(struct battery_chg_dev *bcdev,
 	req_msg.slave_fg = bcdev->slave_fg_verify_flag;
 	memcpy(req_msg.digest, buff, BATTERY_DIGEST_LEN);
 
-	pr_debug("psy: prop_id:%d size:%d\n", req_msg.property_id, sizeof(req_msg));
+	pr_debug("psy: prop_id:%d size:%zu\n", req_msg.property_id, sizeof(req_msg));
 
 	return battery_chg_write(bcdev, &req_msg, sizeof(req_msg));
 }
@@ -722,7 +722,7 @@ static int write_wls_bin_prop_id(struct battery_chg_dev *bcdev, struct psy_state
 	else if(serial_number == total_length/MAX_STR_LEN)
 		memcpy(req_msg.wls_fw_bin, buff, total_length - serial_number*MAX_STR_LEN);
 
-	pr_debug("psy: prop_id:%d size:%d\n", req_msg.property_id, sizeof(req_msg));
+	pr_debug("psy: prop_id:%d size:%zu\n", req_msg.property_id, sizeof(req_msg));
 
 	return battery_chg_write(bcdev, &req_msg, sizeof(req_msg));
 }
@@ -1263,7 +1263,7 @@ static int battery_chg_callback(void *priv, void *data, size_t len)
 
 	if (!bcdev->initialized) {
 		pr_debug("Driver initialization failed: Dropping glink callback message: state %d\n",
-			 bcdev->state);
+            atomic_read(&bcdev->state));
 		return 0;
 	}
 
@@ -1599,28 +1599,26 @@ static enum power_supply_property usb_props[] = {
 	POWER_SUPPLY_PROP_QUICK_CHARGE_TYPE,
 };
 
-static enum power_supply_usb_type usb_psy_supported_types[] = {
-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
-	POWER_SUPPLY_USB_TYPE_SDP,
-	POWER_SUPPLY_USB_TYPE_DCP,
-	POWER_SUPPLY_USB_TYPE_CDP,
-	POWER_SUPPLY_USB_TYPE_ACA,
-	POWER_SUPPLY_USB_TYPE_C,
-	POWER_SUPPLY_USB_TYPE_PD,
-	POWER_SUPPLY_USB_TYPE_PD_DRP,
-	POWER_SUPPLY_USB_TYPE_PD_PPS,
-	POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID,
-};
+#define USB_PSY_SUPPORTED_TYPES_MASK (\
+	BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) | \
+	BIT(POWER_SUPPLY_USB_TYPE_SDP) | \
+	BIT(POWER_SUPPLY_USB_TYPE_DCP) | \
+	BIT(POWER_SUPPLY_USB_TYPE_CDP) | \
+	BIT(POWER_SUPPLY_USB_TYPE_ACA) | \
+	BIT(POWER_SUPPLY_USB_TYPE_C) | \
+	BIT(POWER_SUPPLY_USB_TYPE_PD) | \
+	BIT(POWER_SUPPLY_USB_TYPE_PD_DRP) | \
+	BIT(POWER_SUPPLY_USB_TYPE_PD_PPS) | \
+	BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID))
 
 struct power_supply_desc usb_psy_desc = {
 	.name			= "usb",
 	.type			= POWER_SUPPLY_TYPE_USB,
+	.usb_types		= USB_PSY_SUPPORTED_TYPES_MASK,
 	.properties		= usb_props,
 	.num_properties		= ARRAY_SIZE(usb_props),
 	.get_property		= usb_psy_get_prop,
 	.set_property		= usb_psy_set_prop,
-	.usb_types		= usb_psy_supported_types,
-	.num_usb_types		= ARRAY_SIZE(usb_psy_supported_types),
 	.property_is_writeable	= usb_psy_prop_is_writeable,
 };
 static const struct power_supply_desc *pusb_psy_desc = &usb_psy_desc;
@@ -1847,7 +1845,7 @@ static int power_supply_read_temp(struct thermal_zone_device *tzd,
 	s64 delta;
 
 	WARN_ON(tzd == NULL);
-	psy = tzd->devdata;
+	psy = thermal_zone_device_priv(tzd);
 	bcdev = power_supply_get_drvdata(psy);
 	pst = &bcdev->psy_list[PSY_TYPE_XM];
 
@@ -1863,7 +1861,7 @@ static int power_supply_read_temp(struct thermal_zone_device *tzd,
 	}
 
 	*temp = batt_temp * 1000;
-	pr_err("batt_thermal temp:%d ,delta:%ld blank_state=%d chg_type=%s tl:=%d  ffc:=%d, pd_verifed:=%d\n",
+	pr_err("batt_thermal temp:%d ,delta:%lld blank_state=%d chg_type=%s tl:=%d  ffc:=%d, pd_verifed:=%d\n",
 		batt_temp,delta, bcdev->blank_state, power_supply_usb_type_text[pst->prop[XM_PROP_REAL_TYPE]],
 		bcdev->curr_thermal_level, pst->prop[XM_PROP_FASTCHGMODE], pst->prop[XM_PROP_PD_VERIFED]);
 	return 0;
@@ -1881,7 +1879,7 @@ static int battery_chg_init_psy(struct battery_chg_dev *bcdev)
 	struct power_supply *psy;
 
 	psy_cfg.drv_data = bcdev;
-	psy_cfg.of_node = bcdev->dev->of_node;
+	psy_cfg.fwnode = dev_fwnode(bcdev->dev);
 	bcdev->psy_list[PSY_TYPE_BATTERY].psy =
 		devm_power_supply_register(bcdev->dev, &batt_psy_desc,
 						&psy_cfg);
@@ -2668,7 +2666,7 @@ static ssize_t verify_digest_store(struct class *c,
 
 	if (bcdev->support_2s_charging) {
 		memset(kbuf, 0, sizeof(kbuf));
-		strlcpy(kbuf, buf, 2 * BATTERY_DIGEST_LEN + 1);
+		strscpy(kbuf, buf, 2 * BATTERY_DIGEST_LEN + 1);
 		StringToHex(kbuf, random, &i);
 		pr_err("verify_digest_store  2s:%s \n", random);
 		rc = write_verify_digest_prop_id(bcdev, &bcdev->psy_list[PSY_TYPE_XM],
@@ -4567,7 +4565,7 @@ static ssize_t request_vdm_cmd_show(struct class *c,
 			bcdev->ss_auth_data[0],bcdev->ss_auth_data[1],bcdev->ss_auth_data[2],bcdev->ss_auth_data[3]);
 		for (i = 0; i < USBPD_UVDM_SS_LEN; i++) {
 			memset(data, 0, sizeof(data));
-			snprintf(data, sizeof(data), "%08lx", bcdev->ss_auth_data[i]);
+			snprintf(data, sizeof(data), "%08x", bcdev->ss_auth_data[i]);
 			strlcat(str_buf, data, sizeof(str_buf));
 		}
 		return snprintf(buf, PAGE_SIZE, "%d,%s", cmd, str_buf);

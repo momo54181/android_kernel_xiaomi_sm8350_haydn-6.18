@@ -11,3 +11,4 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
 obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
 
 qcom-scm-$(CONFIG_MACH_XIAOMI_VENUS) += qcom_scm_venus.o
+qcom-scm-$(CONFIG_MACH_XIAOMI_HAYDN) += qcom_scm_venus.o

@@ -328,7 +328,7 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
 	unsigned long time_left;
 	int count = 0;
-	int ret, i;
+	int ret = 0, i;
 	void *ptr;
 
 	if (!cmd || !n)
@@ -509,5 +509,7 @@ int rpmh_invalidate(const struct device *dev)
 	INIT_LIST_HEAD(&ctrlr->batch_cache);
 	ctrlr->dirty = true;
 	spin_unlock_irqrestore(&ctrlr->cache_lock, flags);
+    
+	return 0;
 }
 EXPORT_SYMBOL_GPL(rpmh_invalidate);
