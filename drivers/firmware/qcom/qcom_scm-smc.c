@@ -230,7 +230,7 @@ int __scm_smc_call(struct device *dev, const struct qcom_scm_desc *desc,
 	return scm_smc_call_mode(dev, desc, convention, res, atomic, true);
 }
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 int scm_smc_call_noretry(struct device *dev, const struct qcom_scm_desc *desc,
 			 enum qcom_scm_convention convention, struct qcom_scm_res *res)
 {

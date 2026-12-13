@@ -7,6 +7,7 @@
 #include <linux/of_platform.h>
 #include <linux/pm_opp.h>
 #include <linux/slab.h>
+#include <linux/platform_device.h>
 
 #include "clk-opp.h"
 #include "clk-regmap.h"

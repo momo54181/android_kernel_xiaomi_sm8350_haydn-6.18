@@ -401,7 +401,7 @@ struct snd_soc_cdai_ops {
  * interface.
  */
 struct snd_soc_dai_driver {
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	int (*probe)(struct snd_soc_dai *dai);
 	int (*remove)(struct snd_soc_dai *dai);
 	int (*compress_new)(struct snd_soc_pcm_runtime *rtd, int num);

@@ -30,7 +30,7 @@
 #include <linux/mutex.h>
 #include <linux/kref.h>
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 #include <linux/notifier.h>
 
 /* Qualcomm display/TS coordination, retained from the Venus OEM BSP. */
@@ -313,12 +313,12 @@ struct drm_panel {
 	 * @refcount: reference count of users referencing this panel.
 	 */
 	struct kref refcount;
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	struct blocking_notifier_head nh;
 #endif
 };
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 int drm_panel_notifier_register(struct drm_panel *panel,
                                 struct notifier_block *nb);
 int drm_panel_notifier_unregister(struct drm_panel *panel,

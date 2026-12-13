@@ -733,7 +733,7 @@ EXPORT_SYMBOL(drm_helper_probe_single_connector_modes);
 void drm_kms_helper_hotplug_event(struct drm_device *dev)
 {
 	drm_sysfs_hotplug_event(dev);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (dev->mode_config.funcs && dev->mode_config.funcs->output_poll_changed)
 		dev->mode_config.funcs->output_poll_changed(dev);
 #endif
@@ -753,7 +753,7 @@ void drm_kms_helper_connector_hotplug_event(struct drm_connector *connector)
 	struct drm_device *dev = connector->dev;
 
 	drm_sysfs_connector_hotplug_event(connector);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (dev->mode_config.funcs && dev->mode_config.funcs->output_poll_changed)
 		dev->mode_config.funcs->output_poll_changed(dev);
 #endif

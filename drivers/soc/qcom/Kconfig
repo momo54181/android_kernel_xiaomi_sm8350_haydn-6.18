@@ -324,6 +324,12 @@ config MACH_XIAOMI_VENUS
 	help
 	  Enable device-specific integration for the Xiaomi Mi 11 (venus).
 
+config MACH_XIAOMI_HAYDN
+	bool "Redmi K40 Pro (haydn) platform"
+	depends on MACH_XIAOMI && ARCH_LAHAINA
+	help
+	  Enable device-specific integration for the Redmi K40 Pro (haydn).
+
 config MINIDUMP_MAX_ENTRIES
 	int "Minidump Maximum num of entries"
 	default 200

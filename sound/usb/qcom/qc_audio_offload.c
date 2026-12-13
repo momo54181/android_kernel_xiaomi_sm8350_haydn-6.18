@@ -2049,7 +2049,7 @@ static void qc_usb_audio_stop(void)
 	uaudio_svc = NULL;
 }
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 static void venus_uaudio_detach(void *ptr)
 {
 	struct q6usb_offload *data = ptr;

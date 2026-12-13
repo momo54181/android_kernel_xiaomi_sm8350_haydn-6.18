@@ -63,7 +63,7 @@ void drm_panel_init(struct drm_panel *panel, struct device *dev,
 		DRM_WARN("%s: %s: a valid connector type is required!\n", __func__, dev_name(dev));
 
 	INIT_LIST_HEAD(&panel->list);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	BLOCKING_INIT_NOTIFIER_HEAD(&panel->nh);
 #endif
 	INIT_LIST_HEAD(&panel->followers);
@@ -74,7 +74,7 @@ void drm_panel_init(struct drm_panel *panel, struct device *dev,
 }
 EXPORT_SYMBOL(drm_panel_init);
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 int drm_panel_notifier_register(struct drm_panel *panel,
                                 struct notifier_block *nb)
 {

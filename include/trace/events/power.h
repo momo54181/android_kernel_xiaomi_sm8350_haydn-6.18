@@ -527,7 +527,7 @@ TRACE_EVENT(guest_halt_poll_ns,
 	trace_guest_halt_poll_ns(false, new, old)
 #endif /* CONFIG_CPU_IDLE_GOV_HALTPOLL */
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 TRACE_EVENT(bw_hwmon_meas,
 
 	TP_PROTO(const char *name, unsigned long mbps,

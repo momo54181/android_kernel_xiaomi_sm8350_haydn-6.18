@@ -82,7 +82,7 @@ int scm_legacy_call_atomic(struct device *dev, const struct qcom_scm_desc *desc,
 int scm_legacy_call(struct device *dev, const struct qcom_scm_desc *desc,
 		    struct qcom_scm_res *res);
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 int scm_smc_call_noretry(struct device *dev, const struct qcom_scm_desc *desc,
 			 enum qcom_scm_convention convention, struct qcom_scm_res *res);
 int venus_scm_pas_init_image(u32 peripheral, const void *metadata, size_t size);

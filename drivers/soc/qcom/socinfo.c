@@ -785,7 +785,7 @@ static void socinfo_debugfs_init(struct qcom_socinfo *qcom_socinfo,
 static void socinfo_debugfs_exit(struct qcom_socinfo *qcom_socinfo) {  }
 #endif /* CONFIG_DEBUG_FS */
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 u32 socinfo_get_serial_number(void)
 {
 	const struct socinfo *info;
@@ -799,7 +799,7 @@ u32 socinfo_get_serial_number(void)
 EXPORT_SYMBOL_GPL(socinfo_get_serial_number);
 #endif
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 /* Qualcomm legacy userspace ABI, backed by the actual SMEM record.
  * Format and length are checked before accessing every optional field.
  */
@@ -933,7 +933,7 @@ static int qcom_socinfo_probe(struct platform_device *pdev)
 			return -ENOMEM;
 	}
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	qs->attr.custom_attr_group = &venus_socinfo_group;
 #endif
 	qs->soc_dev = soc_device_register(&qs->attr);

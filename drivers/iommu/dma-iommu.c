@@ -60,7 +60,7 @@ struct iommu_dma_options {
 int dma_info_to_prot(enum dma_data_direction dir, bool coherent, unsigned long attrs);
 int iommu_dma_finalise_sg(struct device *dev, struct scatterlist *sg, int nents, dma_addr_t dma_addr);
 void iommu_dma_invalidate_sg(struct scatterlist *sg, int nents);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 #include <linux/dma-mapping-fast.h>
 int iommu_dma_reserve_iova(struct device *dev, dma_addr_t base, u64 size);
 int iommu_dma_enable_best_fit_algo(struct device *dev);
@@ -751,7 +751,7 @@ int dma_info_to_prot(enum dma_data_direction dir, bool coherent,
 	if (attrs & DMA_ATTR_PRIVILEGED)
 		prot |= IOMMU_PRIV;
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (!(attrs & DMA_ATTR_EXEC_MAPPING))
 		prot |= IOMMU_NOEXEC;
 	if (attrs & DMA_ATTR_IOMMU_USE_UPSTREAM_HINT)
@@ -839,7 +839,7 @@ static void iommu_dma_free_iova(struct iommu_domain *domain, dma_addr_t iova,
 	trace_android_vh_iommu_iovad_free_iova(iovad, iova, size);
 }
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 static struct iova_domain *iommu_dma_dev_iovad(struct device *dev)
 {
 	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);

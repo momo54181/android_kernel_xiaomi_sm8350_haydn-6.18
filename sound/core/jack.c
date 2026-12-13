@@ -248,14 +248,14 @@ static ssize_t jack_kctl_id_read(struct file *file,
 static const char * const jack_events_name[] = {
 	"HEADPHONE(0x0001)", "MICROPHONE(0x0002)", "LINEOUT(0x0004)",
 	"MECHANICAL(0x0008)", "VIDEOOUT(0x0010)", "LINEIN(0x0020)",
-	#ifdef CONFIG_MACH_XIAOMI_VENUS
+	#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	"OC_HPHL(0x0040)", "OC_HPHR(0x0080)", "UNSUPPORTED(0x0100)",
 #else
 	"USB(0x0040)", "", "",
 #endif
 	"BTN_5(0x0200)", "BTN_4(0x0400)",
 	"BTN_3(0x0800)", "BTN_2(0x1000)", "BTN_1(0x2000)", "BTN_0(0x4000)",
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	"USB(0x8000)",
 #endif
 };

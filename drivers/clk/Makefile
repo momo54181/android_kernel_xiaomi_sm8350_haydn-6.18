@@ -139,7 +139,7 @@ obj-$(CONFIG_ARCH_MA35)			+= nuvoton/
 obj-$(CONFIG_COMMON_CLK_NXP)		+= nxp/
 obj-$(CONFIG_COMMON_CLK_PISTACHIO)	+= pistachio/
 obj-$(CONFIG_COMMON_CLK_PXA)		+= pxa/
-ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
+ifeq ($(CONFIG_MACH_XIAOMI_VENUS)$(CONFIG_MACH_XIAOMI_HAYDN),y)
 obj-$(CONFIG_COMMON_CLK_QCOM)		+= qcom-lahaina/
 else
 obj-$(CONFIG_COMMON_CLK_QCOM)		+= qcom/

@@ -96,7 +96,7 @@ struct cooling_spec {
 	unsigned int weight;	/* Cooling device weight */
 };
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 int thermal_message_get_board_temp(int *temp);
 /* Lahaina reports a single physical sensor to one or more named zones. */
 struct thermal_zone_of_device_ops {
@@ -292,7 +292,7 @@ devm_thermal_of_cooling_device_register(struct device *dev,
 				struct device_node *np,
 				const char *type, void *devdata,
 				const struct thermal_cooling_device_ops *ops);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 void thermal_cdev_update(struct thermal_cooling_device *cdev);
 #endif
 void thermal_cooling_device_update(struct thermal_cooling_device *);

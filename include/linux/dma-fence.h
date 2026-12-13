@@ -251,7 +251,7 @@ struct dma_fence_ops {
 	 * This callback is optional.
 	 */
 	void (*set_deadline)(struct dma_fence *fence, ktime_t deadline);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	/* KGSL and SDE include vendor timeline values in sync diagnostics. */
 	void (*fence_value_str)(struct dma_fence *fence, char *str, int size);
 	void (*timeline_value_str)(struct dma_fence *fence, char *str, int size);

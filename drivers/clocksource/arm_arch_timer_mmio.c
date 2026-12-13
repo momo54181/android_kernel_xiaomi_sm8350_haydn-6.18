@@ -55,7 +55,7 @@ struct arch_timer {
 #define evt_to_arch_timer(e) container_of(e, struct arch_timer, evt)
 #define cs_to_arch_timer(c) container_of(c, struct arch_timer, cs)
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 static DEFINE_RAW_SPINLOCK(venus_timer_lock);
 static void __iomem *venus_timer_base;
 
@@ -347,7 +347,7 @@ static int arch_timer_mmio_frame_register(struct platform_device *pdev,
 	}
 
 	/* Afer this point, we're not allowed to fail anymore */
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (at->access == VIRT_ACCESS) {
 		unsigned long flags;
 

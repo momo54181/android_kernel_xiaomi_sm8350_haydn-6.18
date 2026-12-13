@@ -380,7 +380,7 @@ static bool __qcom_scm_is_call_available(struct device *dev, u32 svc_id,
 
 	return ret ? false : !!res.result[0];
 }
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 #include "qcom_scm_venus.h"
 
 struct device *venus_scm_device(void)

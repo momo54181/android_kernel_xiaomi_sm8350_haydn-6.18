@@ -723,7 +723,7 @@ void thermal_zone_device_update(struct thermal_zone_device *tz,
 }
 EXPORT_SYMBOL_GPL(thermal_zone_device_update);
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 void venus_thermal_update_sample(struct thermal_zone_device *tz, int sample)
 {
 	guard(thermal_zone)(tz);
@@ -1021,7 +1021,7 @@ static void thermal_release(struct device *dev)
 
 static struct class *thermal_class;
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 const struct class *venus_thermal_class(void)
 {
 	return thermal_class;

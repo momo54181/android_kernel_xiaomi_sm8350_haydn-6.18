@@ -279,7 +279,7 @@ void thermal_zone_set_trips(struct thermal_zone_device *tz, int low, int high);
 struct thermal_zone_device *thermal_of_register_node(struct device_node *np,
 		void *data, const struct thermal_zone_device_ops *ops,
 		const char *governor_name);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 extern struct device *thermal_message_dev;
 const struct class *venus_thermal_class(void);
 void venus_thermal_update_sample(struct thermal_zone_device *tz, int sample);

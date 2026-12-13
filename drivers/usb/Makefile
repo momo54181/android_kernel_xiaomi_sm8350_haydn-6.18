@@ -10,7 +10,7 @@ obj-$(CONFIG_USB)		+= core/
 obj-$(CONFIG_USB_SUPPORT)	+= phy/
 
 ifeq ($(CONFIG_MACH_XIAOMI_VENUS),y)
-obj-$(CONFIG_USB_DWC3) += dwc3-venus/
+obj-$(CONFIG_USB_DWC3) += dwc3-lahaina/
 else
 obj-$(CONFIG_USB_DWC3)		+= dwc3/
 endif

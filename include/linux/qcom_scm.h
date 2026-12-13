@@ -5,7 +5,7 @@
 #ifndef __QCOM_SCM_H
 #define __QCOM_SCM_H
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 #define qcom_scm_assign_mem venus_scm_assign_mem
 #define qcom_scm_pas_init_image venus_scm_pas_init_image
 #define qcom_scm_set_cold_boot_addr venus_scm_set_cold_boot_addr

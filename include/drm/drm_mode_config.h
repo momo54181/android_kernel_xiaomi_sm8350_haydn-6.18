@@ -45,7 +45,7 @@ struct drm_display_mode;
  * involve drivers.
  */
 struct drm_mode_config_funcs {
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	void (*output_poll_changed)(struct drm_device *dev);
 #endif
 	/**

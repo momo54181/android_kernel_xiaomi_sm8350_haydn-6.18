@@ -180,7 +180,7 @@ static unsigned long iova_align_mask(struct iova_domain *iovad,
 	return ~0UL << min_t(unsigned long, shift, BITS_PER_LONG - 1);
 }
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 static int __alloc_iova_best_fit(struct iova_domain *iovad, unsigned long size,
 				 unsigned long limit, struct iova *new,
 				 bool size_aligned)
@@ -326,13 +326,13 @@ alloc_iova(struct iova_domain *iovad, unsigned long size,
 	if (!new_iova)
 		return NULL;
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (READ_ONCE(iovad->force_no_align))
 		size_aligned = false;
 #endif
 	trace_android_rvh_iommu_alloc_insert_iova(iovad, size, limit_pfn + 1,
 			new_iova, size_aligned, &ret);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (ret && READ_ONCE(iovad->best_fit))
 		ret = __alloc_iova_best_fit(iovad, size, limit_pfn + 1, new_iova, size_aligned);
 	else

@@ -426,7 +426,7 @@ static int send_single(struct rpmh_ctrlr *ctrlr, enum rpmh_state state,
  * * 0          - Success
  * * Error code - Otherwise
  */
-int rpmh_flush(struct rpmh_ctrlr *ctrlr)
+int rpmh_flush_ctrlr(struct rpmh_ctrlr *ctrlr)
 {
 	struct cache_req *p;
 	int ret = 0;
@@ -479,6 +479,17 @@ exit:
 	return ret;
 }
 
+int rpmh_flush(const struct device *dev)
+{
+	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
+
+	if (!ctrlr)
+		return -EINVAL;
+
+	return rpmh_flush_ctrlr(ctrlr);
+}
+EXPORT_SYMBOL_GPL(rpmh_flush);
+
 /**
  * rpmh_invalidate: Invalidate sleep and wake sets in batch_cache
  *
@@ -486,7 +497,7 @@ exit:
  *
  * Invalidate the sleep and wake values in batch_cache.
  */
-void rpmh_invalidate(const struct device *dev)
+int rpmh_invalidate(const struct device *dev)
 {
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
 	struct batch_cache_req *req, *tmp;

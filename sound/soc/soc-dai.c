@@ -477,7 +477,7 @@ int snd_soc_dai_compress_new(struct snd_soc_dai *dai,
 	if (dai->driver->ops &&
 	    dai->driver->ops->compress_new)
 		ret = dai->driver->ops->compress_new(rtd);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	else if (dai->driver->compress_new)
 		ret = dai->driver->compress_new(rtd, rtd->id);
 #endif
@@ -536,7 +536,7 @@ int snd_soc_pcm_dai_probe(struct snd_soc_pcm_runtime *rtd, int order)
 			continue;
 		if (ops && ops->probe)
 			cb = ops->probe;
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 		else
 			cb = dai->driver->probe;
 #endif
@@ -568,7 +568,7 @@ int snd_soc_pcm_dai_remove(struct snd_soc_pcm_runtime *rtd, int order)
 			continue;
 		if (ops && ops->remove)
 			cb = ops->remove;
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 		else
 			cb = dai->driver->remove;
 #endif

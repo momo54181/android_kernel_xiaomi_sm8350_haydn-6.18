@@ -172,7 +172,7 @@ static void clear_slot_flag(struct zram *zram, u32 index,
 }
 
 /* Classification belongs to the slot and survives writeback/prefetch. */
-static u32 zram_anno_class(struct zram *zram, u32 index)
+static u32 __maybe_unused zram_anno_class(struct zram *zram, u32 index)
 {
 #ifdef CONFIG_XIAOMI_ANNO_WRITEBACK
 	if (test_slot_flag(zram, index, ZRAM_ANNO_PROTECTED))
@@ -291,7 +291,7 @@ static size_t get_slot_size(struct zram *zram, u32 index)
 	return zram->table[index].attr.flags & (BIT(ZRAM_FLAG_SHIFT) - 1);
 }
 
-static void zram_mfz_resident_account(struct zram *zram, u32 index, bool add)
+static void __maybe_unused zram_mfz_resident_account(struct zram *zram, u32 index, bool add)
 {
 #ifdef CONFIG_XIAOMI_MFZ
 	if (zram_anno_class(zram, index) == MI_ANNO_FREEZE) {

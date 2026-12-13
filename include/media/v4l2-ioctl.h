@@ -577,7 +577,7 @@ struct v4l2_ioctl_ops {
 	/* For other private ioctls */
 	long (*vidioc_default)(struct file *file, void *priv,
 			       bool valid_prio, unsigned int cmd, void *arg);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	int (*vidioc_queryctrl)(struct file *, void *, struct v4l2_queryctrl *);
 	int (*vidioc_g_ctrl)(struct file *, void *, struct v4l2_control *);
 	int (*vidioc_s_ctrl)(struct file *, void *, struct v4l2_control *);

@@ -179,7 +179,7 @@ enum drm_driver_feature {
  * structure for GEM drivers.
  */
 struct drm_driver {
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	void (*lastclose)(struct drm_device *dev);
 #endif
 	/**

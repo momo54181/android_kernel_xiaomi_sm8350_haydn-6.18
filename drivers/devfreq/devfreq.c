@@ -154,7 +154,7 @@ void devfreq_get_freq_range(struct devfreq *devfreq,
 	/* Apply constraints from OPP interface */
 	*max_freq = clamp(*max_freq, devfreq->scaling_min_freq, devfreq->scaling_max_freq);
 	*min_freq = clamp(*min_freq, devfreq->scaling_min_freq, *max_freq);
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 	if (devfreq->vendor_freq_limits_valid) {
 		*max_freq = min(*max_freq, devfreq->vendor_max_freq);
 		*min_freq = min(*max_freq, max(*min_freq, devfreq->vendor_min_freq));
@@ -448,7 +448,7 @@ int update_devfreq(struct devfreq *devfreq)
 }
 EXPORT_SYMBOL(update_devfreq);
 
-#ifdef CONFIG_MACH_XIAOMI_VENUS
+#if defined(CONFIG_MACH_XIAOMI_VENUS) || defined(CONFIG_MACH_XIAOMI_HAYDN)
 int devfreq_set_vendor_freq_limits(struct devfreq *devfreq,
 					 unsigned long min_freq,
 					 unsigned long max_freq)
