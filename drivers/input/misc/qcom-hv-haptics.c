@@ -2517,7 +2517,7 @@ static int haptics_upload_effect(struct input_dev *dev,
 		amplitude = tmp / 0x7fff;
 		dev_dbg(chip->dev, "upload constant effect, length = %dus, amplitude = %#x\n",
 				length_us, amplitude);
-		haptics_load_constant_effect(chip, amplitude);
+		rc = haptics_load_constant_effect(chip, amplitude);
 		if (rc < 0) {
 			dev_err(chip->dev, "set direct play failed, rc=%d\n",
 					rc);
@@ -4127,7 +4127,12 @@ static int haptics_parse_dt(struct haptics_chip *chip)
 		goto free_pbs;
 	}
 
+#ifdef CONFIG_TARGET_PRODUCT_HAYDN
+	/* Keep the old Haydn limit as fallback if the DT omits VMAX. */
+	config->vmax_mv = 1200;
+#else
 	config->vmax_mv = DEFAULT_VMAX_MV;
+#endif
 	of_property_read_u32(node, "qcom,vmax-mv", &config->vmax_mv);
 	if (config->vmax_mv >= MAX_VMAX_MV) {
 		dev_err(chip->dev, "qcom,vmax-mv (%d) exceed the max value: %d\n",
@@ -4137,7 +4142,8 @@ static int haptics_parse_dt(struct haptics_chip *chip)
 	}
 
 #ifdef CONFIG_TARGET_PRODUCT_HAYDN
-	config->vmax_mv = 1200;
+	/* Do not exceed the VMAX specified by the stock Haydn overlay. */
+	config->vmax_mv = min(config->vmax_mv, 1670U);
 #endif
 #ifdef CONFIG_TARGET_PRODUCT_VILI
 	config->vmax_mv = 1300;
