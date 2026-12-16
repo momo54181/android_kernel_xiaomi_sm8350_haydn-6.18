@@ -2110,8 +2110,8 @@ out:
 	return rc;
 }
 
-static ssize_t wireless_fw_crc_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_fw_crc_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2127,8 +2127,8 @@ static ssize_t wireless_fw_crc_store(struct class *c,
 }
 static CLASS_ATTR_WO(wireless_fw_crc);
 
-static ssize_t wireless_register_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_register_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2170,8 +2170,8 @@ static ssize_t wireless_register_store(struct class *c,
 }
 static CLASS_ATTR_WO(wireless_register);
 
-static ssize_t wireless_fw_version_show(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_fw_version_show(const struct class *c,
+					const struct class_attribute *attr,
 					char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2193,8 +2193,8 @@ static ssize_t wireless_fw_version_show(struct class *c,
 }
 static CLASS_ATTR_RO(wireless_fw_version);
 
-static ssize_t wireless_fw_force_update_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_fw_force_update_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2213,8 +2213,8 @@ static ssize_t wireless_fw_force_update_store(struct class *c,
 }
 static CLASS_ATTR_WO(wireless_fw_force_update);
 
-static ssize_t wireless_fw_update_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_fw_update_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2233,8 +2233,8 @@ static ssize_t wireless_fw_update_store(struct class *c,
 }
 static CLASS_ATTR_WO(wireless_fw_update);
 
-static ssize_t usb_typec_compliant_show(struct class *c,
-				struct class_attribute *attr, char *buf)
+static ssize_t usb_typec_compliant_show(const struct class *c,
+				const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2250,8 +2250,8 @@ static ssize_t usb_typec_compliant_show(struct class *c,
 }
 static CLASS_ATTR_RO(usb_typec_compliant);
 
-static ssize_t usb_real_type_show(struct class *c,
-				struct class_attribute *attr, char *buf)
+static ssize_t usb_real_type_show(const struct class *c,
+				const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2267,7 +2267,7 @@ static ssize_t usb_real_type_show(struct class *c,
 }
 static CLASS_ATTR_RO(usb_real_type);
 
-static ssize_t restrict_cur_store(struct class *c, struct class_attribute *attr,
+static ssize_t restrict_cur_store(const struct class *c, const struct class_attribute *attr,
 				const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2291,7 +2291,7 @@ static ssize_t restrict_cur_store(struct class *c, struct class_attribute *attr,
 	return count;
 }
 
-static ssize_t restrict_cur_show(struct class *c, struct class_attribute *attr,
+static ssize_t restrict_cur_show(const struct class *c, const struct class_attribute *attr,
 				char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2301,7 +2301,7 @@ static ssize_t restrict_cur_show(struct class *c, struct class_attribute *attr,
 }
 static CLASS_ATTR_RW(restrict_cur);
 
-static ssize_t restrict_chg_store(struct class *c, struct class_attribute *attr,
+static ssize_t restrict_chg_store(const struct class *c, const struct class_attribute *attr,
 				const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2321,7 +2321,7 @@ static ssize_t restrict_chg_store(struct class *c, struct class_attribute *attr,
 	return count;
 }
 
-static ssize_t restrict_chg_show(struct class *c, struct class_attribute *attr,
+static ssize_t restrict_chg_show(const struct class *c, const struct class_attribute *attr,
 				char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2331,7 +2331,7 @@ static ssize_t restrict_chg_show(struct class *c, struct class_attribute *attr,
 }
 static CLASS_ATTR_RW(restrict_chg);
 
-static ssize_t fake_soc_store(struct class *c, struct class_attribute *attr,
+static ssize_t fake_soc_store(const struct class *c, const struct class_attribute *attr,
 				const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2353,7 +2353,7 @@ static ssize_t fake_soc_store(struct class *c, struct class_attribute *attr,
 	return count;
 }
 
-static ssize_t fake_soc_show(struct class *c, struct class_attribute *attr,
+static ssize_t fake_soc_show(const struct class *c, const struct class_attribute *attr,
 				char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2363,8 +2363,8 @@ static ssize_t fake_soc_show(struct class *c, struct class_attribute *attr,
 }
 static CLASS_ATTR_RW(fake_soc);
 
-static ssize_t wireless_boost_en_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_boost_en_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2383,8 +2383,8 @@ static ssize_t wireless_boost_en_store(struct class *c,
 	return count;
 }
 
-static ssize_t wireless_boost_en_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wireless_boost_en_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2399,8 +2399,8 @@ static ssize_t wireless_boost_en_show(struct class *c,
 }
 static CLASS_ATTR_RW(wireless_boost_en);
 
-static ssize_t wireless_input_curr_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_input_curr_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2419,8 +2419,8 @@ static ssize_t wireless_input_curr_store(struct class *c,
 	return count;
 }
 
-static ssize_t wireless_input_curr_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wireless_input_curr_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2437,8 +2437,8 @@ static CLASS_ATTR_RW(wireless_input_curr);
 
 
 #if defined(CONFIG_MI_WIRELESS)
-static ssize_t wireless_chip_fw_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wireless_chip_fw_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2457,8 +2457,8 @@ static ssize_t wireless_chip_fw_store(struct class *c,
 	return count;
 }
 
-static ssize_t wireless_chip_fw_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wireless_chip_fw_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2475,8 +2475,8 @@ static ssize_t wireless_chip_fw_show(struct class *c,
 static CLASS_ATTR_RW(wireless_chip_fw);
 #endif
 
-static ssize_t moisture_detection_en_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t moisture_detection_en_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2495,8 +2495,8 @@ static ssize_t moisture_detection_en_store(struct class *c,
 	return count;
 }
 
-static ssize_t moisture_detection_en_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t moisture_detection_en_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2512,8 +2512,8 @@ static ssize_t moisture_detection_en_show(struct class *c,
 }
 static CLASS_ATTR_RW(moisture_detection_en);
 
-static ssize_t moisture_detection_status_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t moisture_detection_status_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2529,8 +2529,8 @@ static ssize_t moisture_detection_status_show(struct class *c,
 }
 static CLASS_ATTR_RO(moisture_detection_status);
 
-static ssize_t resistance_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t resistance_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2545,7 +2545,7 @@ static ssize_t resistance_show(struct class *c,
 }
 static CLASS_ATTR_RO(resistance);
 
-static ssize_t soh_show(struct class *c, struct class_attribute *attr,
+static ssize_t soh_show(const struct class *c, const struct class_attribute *attr,
 			char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2561,7 +2561,7 @@ static ssize_t soh_show(struct class *c, struct class_attribute *attr,
 }
 static CLASS_ATTR_RO(soh);
 
-static ssize_t ship_mode_en_store(struct class *c, struct class_attribute *attr,
+static ssize_t ship_mode_en_store(const struct class *c, const struct class_attribute *attr,
 				const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2583,7 +2583,7 @@ static ssize_t ship_mode_en_store(struct class *c, struct class_attribute *attr,
 	return count;
 }
 
-static ssize_t ship_mode_en_show(struct class *c, struct class_attribute *attr,
+static ssize_t ship_mode_en_show(const struct class *c, const struct class_attribute *attr,
 				char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2615,7 +2615,7 @@ static struct attribute *battery_class_attrs[] = {
 ATTRIBUTE_GROUPS(battery_class);
 */
 
-static ssize_t real_type_show(struct class *c, struct class_attribute *attr,
+static ssize_t real_type_show(const struct class *c, const struct class_attribute *attr,
 			char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2635,8 +2635,8 @@ static ssize_t real_type_show(struct class *c, struct class_attribute *attr,
 }
 static CLASS_ATTR_RO(real_type);
 
-static ssize_t resistance_id_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t resistance_id_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2651,8 +2651,8 @@ static ssize_t resistance_id_show(struct class *c,
 }
 static CLASS_ATTR_RO(resistance_id);
 
-static ssize_t verify_digest_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t verify_digest_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2685,8 +2685,8 @@ static ssize_t verify_digest_store(struct class *c,
 	return count;
 }
 
-static ssize_t verify_digest_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t verify_digest_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2712,8 +2712,8 @@ static ssize_t verify_digest_show(struct class *c,
 }
 static CLASS_ATTR_RW(verify_digest);
 
-static ssize_t verify_slave_flag_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t verify_slave_flag_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2729,8 +2729,8 @@ static ssize_t verify_slave_flag_store(struct class *c,
 	return count;
 }
 
-static ssize_t verify_slave_flag_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t verify_slave_flag_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2740,8 +2740,8 @@ static ssize_t verify_slave_flag_show(struct class *c,
 static CLASS_ATTR_RW(verify_slave_flag);
 
 #if defined(CONFIG_MI_WIRELESS)
-static ssize_t wls_bin_store(struct class *c,
-			struct class_attribute *attr,
+static ssize_t wls_bin_store(const struct class *c,
+			const struct class_attribute *attr,
 			const char *buf, size_t count)
 {
 
@@ -2837,8 +2837,8 @@ static int battery_chg_shutdown(struct notifier_block *nb, unsigned long code,
 	return NOTIFY_DONE;
 }
 
-static ssize_t connector_temp_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t connector_temp_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2857,8 +2857,8 @@ static ssize_t connector_temp_store(struct class *c,
 	return count;
 }
 
-static ssize_t connector_temp_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t connector_temp_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2873,8 +2873,8 @@ static ssize_t connector_temp_show(struct class *c,
 }
 static CLASS_ATTR_RW(connector_temp);
 
-static ssize_t authentic_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t authentic_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2893,8 +2893,8 @@ static ssize_t authentic_store(struct class *c,
 	return count;
 }
 
-static ssize_t authentic_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t authentic_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2910,8 +2910,8 @@ static ssize_t authentic_show(struct class *c,
 }
 static CLASS_ATTR_RW(authentic);
 
-static ssize_t chip_ok_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t chip_ok_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2927,8 +2927,8 @@ static ssize_t chip_ok_show(struct class *c,
 static CLASS_ATTR_RO(chip_ok);
 
 #if defined(CONFIG_DUAL_FUEL_GAUGE)
-static ssize_t slave_chip_ok_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t slave_chip_ok_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2943,8 +2943,8 @@ static ssize_t slave_chip_ok_show(struct class *c,
 }
 static CLASS_ATTR_RO(slave_chip_ok);
 
-static ssize_t slave_authentic_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t slave_authentic_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -2965,8 +2965,8 @@ static ssize_t slave_authentic_store(struct class *c,
 	return count;
 }
 
-static ssize_t slave_authentic_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t slave_authentic_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2981,8 +2981,8 @@ static ssize_t slave_authentic_show(struct class *c,
 }
 static CLASS_ATTR_RW(slave_authentic);
 
-static ssize_t fg1_vol_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_vol_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -2997,8 +2997,8 @@ static ssize_t fg1_vol_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_vol);
 
-static ssize_t fg1_soc_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_soc_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3013,8 +3013,8 @@ static ssize_t fg1_soc_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_soc);
 
-static ssize_t fg1_temp_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_temp_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3029,8 +3029,8 @@ static ssize_t fg1_temp_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_temp);
 
-static ssize_t fg1_ibatt_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_ibatt_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3045,8 +3045,8 @@ static ssize_t fg1_ibatt_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_ibatt);
 
-static ssize_t fg2_vol_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_vol_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3061,8 +3061,8 @@ static ssize_t fg2_vol_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_vol);
 
-static ssize_t fg2_soc_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_soc_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3077,8 +3077,8 @@ static ssize_t fg2_soc_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_soc);
 
-static ssize_t fg2_temp_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_temp_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3093,8 +3093,8 @@ static ssize_t fg2_temp_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_temp);
 
-static ssize_t fg2_ibatt_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_ibatt_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3109,8 +3109,8 @@ static ssize_t fg2_ibatt_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_ibatt);
 
-static ssize_t fg2_qmax_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_qmax_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3125,8 +3125,8 @@ static ssize_t fg2_qmax_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_qmax);
 
-static ssize_t fg2_rm_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_rm_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3141,8 +3141,8 @@ static ssize_t fg2_rm_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_rm);
 
-static ssize_t fg2_fcc_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_fcc_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3157,8 +3157,8 @@ static ssize_t fg2_fcc_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_fcc);
 
-static ssize_t fg2_soh_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_soh_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3173,8 +3173,8 @@ static ssize_t fg2_soh_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_soh);
 
-static ssize_t fg2_fcc_soh_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_fcc_soh_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3189,8 +3189,8 @@ static ssize_t fg2_fcc_soh_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_fcc_soh);
 
-static ssize_t fg2_cycle_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_cycle_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3205,8 +3205,8 @@ static ssize_t fg2_cycle_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_cycle);
 
-static ssize_t fg2_fastcharge_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_fastcharge_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3221,8 +3221,8 @@ static ssize_t fg2_fastcharge_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_fastcharge);
 
-static ssize_t fg2_current_max_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_current_max_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3237,8 +3237,8 @@ static ssize_t fg2_current_max_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_current_max);
 
-static ssize_t fg2_vol_max_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_vol_max_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3253,8 +3253,8 @@ static ssize_t fg2_vol_max_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_vol_max);
 
-static ssize_t fg2_tsim_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_tsim_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3269,8 +3269,8 @@ static ssize_t fg2_tsim_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_tsim);
 
-static ssize_t fg2_tambient_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_tambient_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3285,8 +3285,8 @@ static ssize_t fg2_tambient_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_tambient);
 
-static ssize_t fg2_tremq_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_tremq_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3301,8 +3301,8 @@ static ssize_t fg2_tremq_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_tremq);
 
-static ssize_t fg2_tfullq_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg2_tfullq_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3317,8 +3317,8 @@ static ssize_t fg2_tfullq_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg2_tfullq);
 
-static ssize_t is_old_hw_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t is_old_hw_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3337,8 +3337,8 @@ static ssize_t is_old_hw_store(struct class *c,
 	return count;
 }
 
-static ssize_t is_old_hw_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t is_old_hw_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3354,8 +3354,8 @@ static ssize_t is_old_hw_show(struct class *c,
 static CLASS_ATTR_RW(is_old_hw);
 #endif
 
-static ssize_t vbus_disable_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t vbus_disable_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3374,8 +3374,8 @@ static ssize_t vbus_disable_store(struct class *c,
 	return count;
 }
 
-static ssize_t vbus_disable_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t vbus_disable_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3391,8 +3391,8 @@ static ssize_t vbus_disable_show(struct class *c,
 static CLASS_ATTR_RW(vbus_disable);
 
 
-static ssize_t cc_orientation_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t cc_orientation_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3407,8 +3407,8 @@ static ssize_t cc_orientation_show(struct class *c,
 }
 static CLASS_ATTR_RO(cc_orientation);
 
-static ssize_t slave_batt_present_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t slave_batt_present_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3424,8 +3424,8 @@ static ssize_t slave_batt_present_show(struct class *c,
 static CLASS_ATTR_RO(slave_batt_present);
 
 #if defined(CONFIG_BQ2597X)
-static ssize_t bq2597x_chip_ok_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_chip_ok_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3440,8 +3440,8 @@ static ssize_t bq2597x_chip_ok_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_chip_ok);
 
-static ssize_t bq2597x_slave_chip_ok_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_slave_chip_ok_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3456,8 +3456,8 @@ static ssize_t bq2597x_slave_chip_ok_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_slave_chip_ok);
 
-static ssize_t bq2597x_bus_current_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_bus_current_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3472,8 +3472,8 @@ static ssize_t bq2597x_bus_current_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_bus_current);
 
-static ssize_t bq2597x_slave_bus_current_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_slave_bus_current_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3488,8 +3488,8 @@ static ssize_t bq2597x_slave_bus_current_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_slave_bus_current);
 
-static ssize_t bq2597x_bus_delta_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_bus_delta_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3504,8 +3504,8 @@ static ssize_t bq2597x_bus_delta_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_bus_delta);
 
-static ssize_t bq2597x_bus_voltage_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_bus_voltage_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3520,8 +3520,8 @@ static ssize_t bq2597x_bus_voltage_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_bus_voltage);
 
-static ssize_t bq2597x_battery_present_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_battery_present_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3536,8 +3536,8 @@ static ssize_t bq2597x_battery_present_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_battery_present);
 
-static ssize_t bq2597x_slave_battery_present_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_slave_battery_present_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3551,8 +3551,8 @@ static ssize_t bq2597x_slave_battery_present_show(struct class *c,
 	return scnprintf(buf, PAGE_SIZE, "%u\n", pst->prop[XM_PROP_BQ2597X_SLAVE_BATTERY_PRESENT]);
 }
 static CLASS_ATTR_RO(bq2597x_slave_battery_present);
-static ssize_t bq2597x_battery_voltage_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bq2597x_battery_voltage_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3567,8 +3567,8 @@ static ssize_t bq2597x_battery_voltage_show(struct class *c,
 }
 static CLASS_ATTR_RO(bq2597x_battery_voltage);
 
-static ssize_t cool_mode_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t cool_mode_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3587,8 +3587,8 @@ static ssize_t cool_mode_store(struct class *c,
 	return count;
 }
 
-static ssize_t cool_mode_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t cool_mode_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3604,8 +3604,8 @@ static ssize_t cool_mode_show(struct class *c,
 static CLASS_ATTR_RW(cool_mode);
 #endif
 
-static ssize_t bt_transfer_start_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t bt_transfer_start_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3636,8 +3636,8 @@ static ssize_t bt_transfer_start_store(struct class *c,
 	return count;
 }
 
-static ssize_t bt_transfer_start_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bt_transfer_start_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3653,8 +3653,8 @@ static ssize_t bt_transfer_start_show(struct class *c,
 }
 static CLASS_ATTR_RW(bt_transfer_start);
 
-static ssize_t master_smb1396_online_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t master_smb1396_online_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3669,8 +3669,8 @@ static ssize_t master_smb1396_online_show(struct class *c,
 }
 static CLASS_ATTR_RO(master_smb1396_online);
 
-static ssize_t master_smb1396_iin_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t master_smb1396_iin_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3686,8 +3686,8 @@ static ssize_t master_smb1396_iin_show(struct class *c,
 static CLASS_ATTR_RO(master_smb1396_iin);
 
 
-static ssize_t slave_smb1396_online_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t slave_smb1396_online_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3702,8 +3702,8 @@ static ssize_t slave_smb1396_online_show(struct class *c,
 }
 static CLASS_ATTR_RO(slave_smb1396_online);
 
-static ssize_t slave_smb1396_iin_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t slave_smb1396_iin_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3718,8 +3718,8 @@ static ssize_t slave_smb1396_iin_show(struct class *c,
 }
 static CLASS_ATTR_RO(slave_smb1396_iin);
 
-static ssize_t smb_iin_diff_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t smb_iin_diff_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3734,8 +3734,8 @@ static ssize_t smb_iin_diff_show(struct class *c,
 }
 static CLASS_ATTR_RO(smb_iin_diff);
 
-static ssize_t soc_decimal_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t soc_decimal_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3750,8 +3750,8 @@ static ssize_t soc_decimal_show(struct class *c,
 }
 static CLASS_ATTR_RO(soc_decimal);
 
-static ssize_t soc_decimal_rate_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t soc_decimal_rate_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3766,8 +3766,8 @@ static ssize_t soc_decimal_rate_show(struct class *c,
 }
 static CLASS_ATTR_RO(soc_decimal_rate);
 
-static ssize_t shutdown_delay_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t shutdown_delay_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3784,8 +3784,8 @@ static ssize_t shutdown_delay_show(struct class *c,
 	return scnprintf(buf, PAGE_SIZE, "%u", pst->prop[XM_PROP_SHUTDOWN_DELAY]);
 }
 
-static ssize_t shutdown_delay_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t shutdown_delay_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3804,8 +3804,8 @@ static ssize_t shutdown_delay_store(struct class *c,
 static CLASS_ATTR_RW(shutdown_delay);
 
 #if defined(CONFIG_MI_WIRELESS)
-static ssize_t tx_mac_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t tx_mac_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3827,8 +3827,8 @@ static ssize_t tx_mac_show(struct class *c,
 }
 static CLASS_ATTR_RO(tx_mac);
 
-static ssize_t rx_cr_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t rx_cr_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3849,8 +3849,8 @@ static ssize_t rx_cr_show(struct class *c,
 }
 static CLASS_ATTR_RO(rx_cr);
 
-static ssize_t rx_cep_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t rx_cep_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3865,8 +3865,8 @@ static ssize_t rx_cep_show(struct class *c,
 }
 static CLASS_ATTR_RO(rx_cep);
 
-static ssize_t bt_state_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t bt_state_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3885,8 +3885,8 @@ static ssize_t bt_state_store(struct class *c,
 	return count;
 }
 
-static ssize_t bt_state_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t bt_state_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3902,8 +3902,8 @@ static ssize_t bt_state_show(struct class *c,
 static CLASS_ATTR_RW(bt_state);
 #endif
 
-static ssize_t voter_debug_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t voter_debug_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3922,8 +3922,8 @@ static ssize_t voter_debug_store(struct class *c,
 	return count;
 }
 
-static ssize_t voter_debug_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t voter_debug_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3938,8 +3938,8 @@ static ssize_t voter_debug_show(struct class *c,
 }
 static CLASS_ATTR_RW(voter_debug);
 
-static ssize_t wlscharge_control_limit_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wlscharge_control_limit_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -3976,8 +3976,8 @@ static ssize_t wlscharge_control_limit_store(struct class *c,
 	return count;
 }
 
-static ssize_t wlscharge_control_limit_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wlscharge_control_limit_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -3996,8 +3996,8 @@ static ssize_t wlscharge_control_limit_show(struct class *c,
 static CLASS_ATTR_RW(wlscharge_control_limit);
 
 #if defined(CONFIG_MI_WIRELESS)
-static ssize_t reverse_chg_mode_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t reverse_chg_mode_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4015,8 +4015,8 @@ static ssize_t reverse_chg_mode_store(struct class *c,
 	return count;
 }
 
-static ssize_t reverse_chg_mode_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t reverse_chg_mode_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4049,8 +4049,8 @@ out:
 }
 static CLASS_ATTR_RW(reverse_chg_mode);
 
-static ssize_t wls_tx_speed_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t wls_tx_speed_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4066,8 +4066,8 @@ static ssize_t wls_tx_speed_store(struct class *c,
 	return count;
 }
 
-static ssize_t wls_tx_speed_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wls_tx_speed_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4082,8 +4082,8 @@ static ssize_t wls_tx_speed_show(struct class *c,
 }
 static CLASS_ATTR_RW(wls_tx_speed);
 
-static ssize_t reverse_chg_state_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t reverse_chg_state_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4098,8 +4098,8 @@ static ssize_t reverse_chg_state_show(struct class *c,
 }
 static CLASS_ATTR_RO(reverse_chg_state);
 #if 0
-static ssize_t wls_fw_state_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wls_fw_state_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4114,8 +4114,8 @@ static ssize_t wls_fw_state_show(struct class *c,
 }
 static CLASS_ATTR_RO(wls_fw_state);
 #endif
-static ssize_t wls_car_adapter_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wls_car_adapter_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4130,8 +4130,8 @@ static ssize_t wls_car_adapter_show(struct class *c,
 }
 static CLASS_ATTR_RO(wls_car_adapter);
 
-static ssize_t rx_vout_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t rx_vout_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4146,8 +4146,8 @@ static ssize_t rx_vout_show(struct class *c,
 }
 static CLASS_ATTR_RO(rx_vout);
 
-static ssize_t rx_vrect_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t rx_vrect_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4162,8 +4162,8 @@ static ssize_t rx_vrect_show(struct class *c,
 }
 static CLASS_ATTR_RO(rx_vrect);
 
-static ssize_t rx_iout_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t rx_iout_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4178,8 +4178,8 @@ static ssize_t rx_iout_show(struct class *c,
 }
 static CLASS_ATTR_RO(rx_iout);
 
-static ssize_t tx_adapter_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t tx_adapter_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4194,8 +4194,8 @@ static ssize_t tx_adapter_show(struct class *c,
 }
 static CLASS_ATTR_RO(tx_adapter);
 
-static ssize_t op_mode_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t op_mode_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4210,8 +4210,8 @@ static ssize_t op_mode_show(struct class *c,
 }
 static CLASS_ATTR_RO(op_mode);
 
-static ssize_t wls_die_temp_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t wls_die_temp_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4227,8 +4227,8 @@ static ssize_t wls_die_temp_show(struct class *c,
 static CLASS_ATTR_RO(wls_die_temp);
 #endif
 
-static ssize_t power_max_show(struct class *c,
-			struct class_attribute *attr, char *buf)
+static ssize_t power_max_show(const struct class *c,
+			const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 				battery_class);
@@ -4275,8 +4275,8 @@ static ssize_t power_max_show(struct class *c,
 }
 static CLASS_ATTR_RO(power_max);
 
-static ssize_t input_suspend_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t input_suspend_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4297,8 +4297,8 @@ static ssize_t input_suspend_store(struct class *c,
 	return count;
 }
 
-static ssize_t input_suspend_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t input_suspend_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4313,8 +4313,8 @@ static ssize_t input_suspend_show(struct class *c,
 }
 static CLASS_ATTR_RW(input_suspend);
 
-static ssize_t night_charging_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t night_charging_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4335,8 +4335,8 @@ static ssize_t night_charging_store(struct class *c,
 	return count;
 }
 
-static ssize_t night_charging_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t night_charging_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4351,8 +4351,8 @@ static ssize_t night_charging_show(struct class *c,
 }
 static CLASS_ATTR_RW(night_charging);
 
-static ssize_t smart_batt_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t smart_batt_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4373,8 +4373,8 @@ static ssize_t smart_batt_store(struct class *c,
 	return count;
 }
 
-static ssize_t smart_batt_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t smart_batt_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4389,8 +4389,8 @@ static ssize_t smart_batt_show(struct class *c,
 }
 static CLASS_ATTR_RW(smart_batt);
 
-static ssize_t verify_process_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t verify_process_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4409,8 +4409,8 @@ static ssize_t verify_process_store(struct class *c,
 	return count;
 }
 
-static ssize_t verify_process_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t verify_process_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4494,8 +4494,8 @@ static void usbpd_request_vdm_cmd(struct battery_chg_dev *bcdev, enum uvdm_state
 		rc = write_property_id(bcdev, pst, prop_id, val);
 }
 
-static ssize_t request_vdm_cmd_store(struct class *c,
-					struct class_attribute *attr, const char *buf, size_t count)
+static ssize_t request_vdm_cmd_store(const struct class *c,
+					const struct class_attribute *attr, const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4513,8 +4513,8 @@ static ssize_t request_vdm_cmd_store(struct class *c,
 	return count;
 }
 
-static ssize_t request_vdm_cmd_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t request_vdm_cmd_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4586,8 +4586,8 @@ static const char * const usbpd_state_strings[] = {
 	"SRC_Ready",
 };
 
-static ssize_t current_state_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t current_state_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4609,8 +4609,8 @@ static ssize_t current_state_show(struct class *c,
 }
 static CLASS_ATTR_RO(current_state);
 
-static ssize_t adapter_id_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t adapter_id_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4625,8 +4625,8 @@ static ssize_t adapter_id_show(struct class *c,
 }
 static CLASS_ATTR_RO(adapter_id);
 
-static ssize_t adapter_svid_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t adapter_svid_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4641,8 +4641,8 @@ static ssize_t adapter_svid_show(struct class *c,
 }
 static CLASS_ATTR_RO(adapter_svid);
 
-static ssize_t pd_verifed_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t pd_verifed_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4661,8 +4661,8 @@ static ssize_t pd_verifed_store(struct class *c,
 	return count;
 }
 
-static ssize_t pd_verifed_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t pd_verifed_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4677,8 +4677,8 @@ static ssize_t pd_verifed_show(struct class *c,
 }
 static CLASS_ATTR_RW(pd_verifed);
 
-static ssize_t pdo2_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t pdo2_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4693,8 +4693,8 @@ static ssize_t pdo2_show(struct class *c,
 }
 static CLASS_ATTR_RO(pdo2);
 
-static ssize_t fastchg_mode_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fastchg_mode_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4709,8 +4709,8 @@ static ssize_t fastchg_mode_show(struct class *c,
 }
 static CLASS_ATTR_RO(fastchg_mode);
 
-static ssize_t apdo_max_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t apdo_max_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4725,8 +4725,8 @@ static ssize_t apdo_max_show(struct class *c,
 }
 static CLASS_ATTR_RO(apdo_max);
 
-static ssize_t thermal_remove_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t thermal_remove_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4745,8 +4745,8 @@ static ssize_t thermal_remove_store(struct class *c,
 	return count;
 }
 
-static ssize_t thermal_remove_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t thermal_remove_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4761,8 +4761,8 @@ static ssize_t thermal_remove_show(struct class *c,
 }
 static CLASS_ATTR_RW(thermal_remove);
 
-static ssize_t fg_rm_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg_rm_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4778,8 +4778,8 @@ static ssize_t fg_rm_show(struct class *c,
 static CLASS_ATTR_RO(fg_rm);
 
 
-static ssize_t mtbf_current_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t mtbf_current_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4798,8 +4798,8 @@ static ssize_t mtbf_current_store(struct class *c,
 	return count;
 }
 
-static ssize_t mtbf_current_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t mtbf_current_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4815,8 +4815,8 @@ static ssize_t mtbf_current_show(struct class *c,
 static CLASS_ATTR_RW(mtbf_current);
 
 
-static ssize_t fake_temp_store(struct class *c,
-					struct class_attribute *attr,
+static ssize_t fake_temp_store(const struct class *c,
+					const struct class_attribute *attr,
 					const char *buf, size_t count)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
@@ -4835,8 +4835,8 @@ static ssize_t fake_temp_store(struct class *c,
 	return count;
 }
 
-static ssize_t fake_temp_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fake_temp_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4851,8 +4851,8 @@ static ssize_t fake_temp_show(struct class *c,
 }
 static CLASS_ATTR_RW(fake_temp);
 
-static ssize_t qbg_vbat_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t qbg_vbat_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4867,8 +4867,8 @@ static ssize_t qbg_vbat_show(struct class *c,
 }
 static CLASS_ATTR_RO(qbg_vbat);
 
-static ssize_t vph_pwr_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t vph_pwr_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4884,8 +4884,8 @@ static ssize_t vph_pwr_show(struct class *c,
 static CLASS_ATTR_RO(vph_pwr);
 
 
-static ssize_t qbg_temp_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t qbg_temp_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4900,8 +4900,8 @@ static ssize_t qbg_temp_show(struct class *c,
 }
 static CLASS_ATTR_RO(qbg_temp);
 
-static ssize_t typec_mode_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t typec_mode_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4916,8 +4916,8 @@ static ssize_t typec_mode_show(struct class *c,
 }
 static CLASS_ATTR_RO(typec_mode);
 
-static ssize_t fg1_qmax_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_qmax_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4932,8 +4932,8 @@ static ssize_t fg1_qmax_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_qmax);
 
-static ssize_t fg1_rm_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_rm_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4948,8 +4948,8 @@ static ssize_t fg1_rm_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_rm);
 
-static ssize_t fg1_fcc_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_fcc_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4964,8 +4964,8 @@ static ssize_t fg1_fcc_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_fcc);
 
-static ssize_t fg1_soh_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_soh_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4980,8 +4980,8 @@ static ssize_t fg1_soh_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_soh);
 
-static ssize_t fg1_fcc_soh_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_fcc_soh_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -4996,8 +4996,8 @@ static ssize_t fg1_fcc_soh_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_fcc_soh);
 
-static ssize_t fg1_cycle_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_cycle_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5012,8 +5012,8 @@ static ssize_t fg1_cycle_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_cycle);
 
-static ssize_t fg1_fastcharge_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_fastcharge_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5028,8 +5028,8 @@ static ssize_t fg1_fastcharge_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_fastcharge);
 
-static ssize_t fg1_current_max_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_current_max_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5044,8 +5044,8 @@ static ssize_t fg1_current_max_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_current_max);
 
-static ssize_t fg1_vol_max_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_vol_max_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5060,8 +5060,8 @@ static ssize_t fg1_vol_max_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_vol_max);
 
-static ssize_t fg1_tsim_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_tsim_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5076,8 +5076,8 @@ static ssize_t fg1_tsim_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_tsim);
 
-static ssize_t fg1_tambient_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_tambient_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5092,8 +5092,8 @@ static ssize_t fg1_tambient_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_tambient);
 
-static ssize_t fg1_tremq_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_tremq_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5108,8 +5108,8 @@ static ssize_t fg1_tremq_show(struct class *c,
 }
 static CLASS_ATTR_RO(fg1_tremq);
 
-static ssize_t fg1_tfullq_show(struct class *c,
-					struct class_attribute *attr, char *buf)
+static ssize_t fg1_tfullq_show(const struct class *c,
+					const struct class_attribute *attr, char *buf)
 {
 	struct battery_chg_dev *bcdev = container_of(c, struct battery_chg_dev,
 						battery_class);
@@ -5687,7 +5687,7 @@ error:
 	return rc;
 }
 
-static int battery_chg_remove(struct platform_device *pdev)
+static void battery_chg_remove(struct platform_device *pdev)
 {
 	struct battery_chg_dev *bcdev = platform_get_drvdata(pdev);
 	int rc;
@@ -5699,14 +5699,12 @@ static int battery_chg_remove(struct platform_device *pdev)
 	mi_disp_unregister_client(&bcdev->fb_notifier);
 #endif
 	unregister_reboot_notifier(&bcdev->reboot_notifier);
-	rc = pmic_glink_unregister_client(bcdev->client);
-	if (rc < 0) {
-		pr_err("Error unregistering from pmic_glink, rc=%d\n", rc);
-		return rc;
-	}
 
-	return 0;
+	rc = pmic_glink_unregister_client(bcdev->client);
+	if (rc < 0)
+		pr_err("Error unregistering from pmic_glink, rc=%d\n", rc);
 }
+
 static int chg_suspend(struct device *dev)
 {
 	//struct battery_chg_dev *bcdev = dev_get_drvdata(dev);
