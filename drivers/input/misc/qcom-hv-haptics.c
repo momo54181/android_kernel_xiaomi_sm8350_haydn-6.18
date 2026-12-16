@@ -26,6 +26,7 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/uaccess.h>
+#include <linux/vmalloc.h>
 #include <linux/qpnp/qpnp-pbs.h>
 
 /* status register definitions in HAPTICS_CFG module */
@@ -2537,7 +2538,7 @@ static int haptics_upload_effect(struct input_dev *dev,
 					effect->u.periodic.custom_len,
 					effect->u.periodic.magnitude);
 			if (rc < 0) {
-				dev_err(chip->dev, "Upload custom FIFO data failed\n",
+				dev_err(chip->dev, "Upload custom FIFO data failed, rc=%d\n",
 						rc);
 				return rc;
 			}
@@ -2548,7 +2549,7 @@ static int haptics_upload_effect(struct input_dev *dev,
 					effect->u.periodic.custom_len,
 					effect->u.periodic.magnitude);
 			if (rc < 0) {
-				dev_err(chip->dev, "Upload periodic effect failed\n",
+				dev_err(chip->dev, "Upload periodic effect failed, rc=%d\n",
 						rc);
 				return rc;
 			}
@@ -2635,7 +2636,7 @@ static int haptics_erase(struct input_dev *dev, int effect_id)
 
 	rc = haptics_enable_hpwr_vreg(chip, false);
 	if (rc < 0)
-		dev_err(chip->dev, "disable hpwr_vreg failed, rc=%d\n");
+		dev_err(chip->dev, "disable hpwr_vreg failed, rc=%d\n", rc);
 
 	return rc;
 }
@@ -2699,7 +2700,7 @@ static int haptics_store_cl_brake_settings(struct haptics_chip *chip)
 
 	rc = nvmem_cell_write(chip->cl_brake_nvmem, &val, sizeof(val));
 	if (rc < 0)
-		dev_err(chip->dev, "store RNAT/RCAL to SDAM failed, rc=%d\n");
+		dev_err(chip->dev, "store RNAT/RCAL to SDAM failed, rc=%d\n", rc);
 
 	return rc;
 }
@@ -3642,14 +3643,8 @@ static int haptics_create_debugfs(struct haptics_chip *chip)
 		goto exit;
 	}
 
-	file = debugfs_create_u32("fifo_empty_thresh", 0600, hap_dir,
+	debugfs_create_u32("fifo_empty_thresh", 0600, hap_dir,
 			&chip->config.fifo_empty_thresh);
-	if (IS_ERR(file)) {
-		rc = PTR_ERR(file);
-		dev_err(chip->dev, "create fifo_empty_thresh debugfs failed, rc=%d\n",
-				rc);
-		goto exit;
-	}
 
 	chip->debugfs_dir = hap_dir;
 	return 0;
@@ -3919,7 +3914,7 @@ static int haptics_parse_effects_dt(struct haptics_chip *chip)
 					&chip->effects[i]);
 		if (rc < 0) {
 			dev_err(chip->dev, "parse effect %d failed, rc=%d\n",
-					i);
+					i, rc);
 			of_node_put(child);
 			return rc;
 		}
@@ -4635,8 +4630,8 @@ unlock:
 	return rc;
 }
 
-static ssize_t lra_calibration_store(struct class *c,
-		struct class_attribute *attr, const char *buf, size_t count)
+static ssize_t lra_calibration_store(const struct class *c,
+		const struct class_attribute *attr, const char *buf, size_t count)
 {
 	struct haptics_chip *chip = container_of(c,
 			struct haptics_chip, hap_class);
@@ -4656,8 +4651,8 @@ static ssize_t lra_calibration_store(struct class *c,
 }
 static CLASS_ATTR_WO(lra_calibration);
 
-static ssize_t lra_frequency_hz_show(struct class *c,
-		struct class_attribute *attr, char *buf)
+static ssize_t lra_frequency_hz_show(const struct class *c,
+		const struct class_attribute *attr, char *buf)
 {
 	struct haptics_chip *chip = container_of(c,
 			struct haptics_chip, hap_class);
@@ -4671,8 +4666,8 @@ static ssize_t lra_frequency_hz_show(struct class *c,
 }
 static CLASS_ATTR_RO(lra_frequency_hz);
 
-static ssize_t lra_impedance_show(struct class *c,
-		struct class_attribute *attr, char *buf)
+static ssize_t lra_impedance_show(const struct class *c,
+		const struct class_attribute *attr, char *buf)
 {
 	struct haptics_chip *chip = container_of(c,
 			struct haptics_chip, hap_class);
@@ -4786,8 +4781,8 @@ static int haptics_probe(struct platform_device *pdev)
 	mutex_init(&chip->play.lock);
 	disable_irq_nosync(chip->fifo_empty_irq);
 	chip->fifo_empty_irq_en = false;
-	hrtimer_init(&chip->hbst_off_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
-	chip->hbst_off_timer.function = haptics_disable_hbst_timer;
+	hrtimer_setup(&chip->hbst_off_timer, haptics_disable_hbst_timer,
+		      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 
 	atomic_set(&chip->play.fifo_status.is_busy, 0);
 	atomic_set(&chip->play.fifo_status.written_done, 0);
@@ -4832,7 +4827,7 @@ static int haptics_probe(struct platform_device *pdev)
 	chip->hap_class.class_groups = hap_class_groups;
 	rc = class_register(&chip->hap_class);
 	if (rc < 0) {
-		dev_err(chip->dev, "register hap_class failed, rc=%d\n");
+		dev_err(chip->dev, "register hap_class failed, rc=%d\n", rc);
 		goto destroy_ff;
 	}
 
@@ -4847,7 +4842,7 @@ destroy_ff:
 	return rc;
 }
 
-static int haptics_remove(struct platform_device *pdev)
+static void haptics_remove(struct platform_device *pdev)
 {
 	struct haptics_chip *chip = dev_get_drvdata(&pdev->dev);
 
@@ -4860,8 +4855,6 @@ static int haptics_remove(struct platform_device *pdev)
 #endif
 	input_ff_destroy(chip->input_dev);
 	dev_set_drvdata(chip->dev, NULL);
-
-	return 0;
 }
 
 #ifdef CONFIG_PM_SLEEP
@@ -4884,7 +4877,7 @@ static int haptics_suspend(struct device *dev)
 
 		rc = haptics_stop_fifo_play(chip);
 		if (rc < 0) {
-			dev_err(chip->dev, "stop FIFO playing failed, rc=%d\n");
+			dev_err(chip->dev, "stop FIFO playing failed, rc=%d\n", rc);
 			mutex_unlock(&play->lock);
 			return rc;
 		}
