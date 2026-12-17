@@ -722,3 +722,5 @@ void __exit msm_mdf_exit(void)
 
 MODULE_DESCRIPTION("MSM MDF Module");
 MODULE_LICENSE("GPL v2");
+
+MODULE_IMPORT_NS("DMA_BUF");

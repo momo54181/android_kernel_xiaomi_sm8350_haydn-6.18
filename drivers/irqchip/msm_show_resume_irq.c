@@ -11,3 +11,6 @@ int msm_show_resume_irq_mask;
 
 module_param_named(
 	debug_mask, msm_show_resume_irq_mask, int, 0664);
+
+MODULE_DESCRIPTION("Qualcomm show-resume-irq debug knob");
+MODULE_LICENSE("GPL v2");

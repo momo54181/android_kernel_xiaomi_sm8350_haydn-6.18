@@ -121,7 +121,11 @@ USERINCLUDE     += \
 LINUXINCLUDE    += \
                 -I$(srctree)/techpack/camera_venus/include/uapi \
                 -I$(srctree)/techpack/camera_venus/include
+ifeq ($(KBUILD_EXTMOD),)
 obj-y += drivers/
+else
+obj-m += drivers/
+endif
 else
 $(info Target not found)
 endif

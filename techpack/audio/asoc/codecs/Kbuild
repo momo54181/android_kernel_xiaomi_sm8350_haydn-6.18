@@ -267,36 +267,36 @@ KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/soc/Module
 endif
 
 ifeq ($(KERNEL_BUILD), 1)
-	obj-y	+= wcd934x/
-	obj-y	+= wcd937x/
-	obj-y	+= wcd938x/
-	obj-y	+= bolero/
-	obj-y	+= wsa883x/
-	obj-y	+= rouleur/
+	obj-m	+= wcd934x/
+	obj-m	+= wcd937x/
+	obj-m	+= wcd938x/
+	obj-m	+= bolero/
+	obj-m	+= wsa883x/
+	obj-m	+= rouleur/
 endif
 
 ifneq ($(filter y, $(CONFIG_MACH_XIAOMI_VENUS) $(CONFIG_MACH_XIAOMI_STAR) $(CONFIG_MACH_XIAOMI_HAYDN) $(CONFIG_MACH_XIAOMI_ODIN) $(CONFIG_MACH_XIAOMI_VILI)),)
-	obj-y	+= cs35l41/
+	obj-m	+= cs35l41/
 endif
 
 ifneq ($(filter y, $(CONFIG_MACH_XIAOMI_CETUS) $(CONFIG_MACH_XIAOMI_ARGO)),)
-	obj-y	+= cs35l45/
+	obj-m	+= cs35l45/
 endif
 
 ifneq ($(filter y, $(CONFIG_MACH_XIAOMI_RENOIR) $(CONFIG_MACH_XIAOMI_LISA)),)
-	obj-y	+= tfa98xx/
+	obj-m	+= tfa98xx/
 endif
 
 ifneq ($(filter y, $(CONFIG_MACH_XIAOMI_TAOYAO)),)
-	obj-y	+= tfa9874/
+	obj-m	+= tfa9874/
 endif
 
 ifneq ($(filter y, $(CONFIG_MACH_XIAOMI_MONA) $(CONFIG_MACH_XIAOMI_ZIJIN)),)
-	obj-y	+= aw88263s/
+	obj-m	+= aw88263s/
 endif
 
 ifneq ($(filter y, $(CONFIG_MACH_XIAOMI_REDWOOD)),)
-	obj-y	+= aw88263s_m20/
+	obj-m	+= aw88263s_m20/
 endif
 
 # Module information used by KBuild framework

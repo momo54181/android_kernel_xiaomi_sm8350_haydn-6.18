@@ -1652,4 +1652,5 @@ static void __exit subsys_restart_exit(void)
 module_exit(subsys_restart_exit);
 
 MODULE_DESCRIPTION("Qualcomm Technologies, Inc. Subsystem Restart Driver");
+EXPORT_TRACEPOINT_SYMBOL(pil_restart_level);
 MODULE_LICENSE("GPL v2");

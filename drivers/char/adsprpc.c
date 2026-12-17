@@ -58,6 +58,8 @@
 #define CREATE_TRACE_POINTS
 #include <trace/events/fastrpc.h>
 
+MODULE_IMPORT_NS("DMA_BUF");
+
 #define TZ_PIL_PROTECT_MEM_SUBSYS_ID 0x0C
 #define TZ_PIL_CLEAR_PROTECT_MEM_SUBSYS_ID 0x0D
 #define TZ_PIL_AUTH_QDSP6_PROC 1

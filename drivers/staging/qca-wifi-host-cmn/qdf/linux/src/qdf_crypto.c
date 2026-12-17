@@ -33,6 +33,9 @@
 #include <linux/ieee80211.h>
 #include <qdf_module.h>
 
+#include <linux/module.h>
+MODULE_IMPORT_NS("CRYPTO_INTERNAL");
+
 /* Function Definitions and Documentation */
 #define MAX_HMAC_ELEMENT_CNT 10
 

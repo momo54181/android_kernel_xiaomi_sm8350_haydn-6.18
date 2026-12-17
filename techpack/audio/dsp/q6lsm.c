@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include <linux/module.h>
 /*
  * Copyright (c) 2013-2021, Linux Foundation. All rights reserved.
  */
@@ -3127,3 +3128,5 @@ void q6lsm_exit(void)
 	lsm_common.entry = NULL;
 #endif
 }
+
+MODULE_IMPORT_NS("DMA_BUF");

@@ -22,8 +22,29 @@ groups=(
     'drivers/input/fingerprint/fpc_tee FINGERPRINT_FPC_TEE'
     'drivers/input/misc/aw8697_haptic INPUT_AW8697_HAPTIC'
     'drivers/hwmon SENSORS_QTI_AMOLED_ECM'
-    'drivers/leds LEDS_QTI_TRI_LED LEDS_QPNP_VIBRATOR_LDO'
+    'drivers/power/supply QTI_BATTERY_CHARGER'
+    'drivers/leds LEDS_QTI_TRI_LED LEDS_QPNP_VIBRATOR_LDO LEDS_QTI_FLASH'
     'drivers/bluetooth MSM_BT_POWER BTFM_SLIM'
+    'drivers/input/touchscreen/xiaomi TOUCHSCREEN_XIAOMI_TOUCHFEATURE'
+    'drivers/input/touchscreen/focaltech_spi TOUCHSCREEN_FOCALTECH'
+    'drivers/video/backlight BACKLIGHT_QCOM_SPMI_WLED'
+    'drivers/input/misc INPUT_QCOM_HV_HAPTICS'
+    'drivers/net/wireless/cnss_utils CNSS_UTILS CNSS_QMI_SVC'
+    'drivers/net/wireless/cnss_genl CNSS_GENL'
+    'drivers/net/wireless/cnss2 CNSS2'
+    'drivers/soc/qcom SENSORS_SSC QCOM_SOC_WATCHDOG'
+    'drivers/thermal/qcom QTI_QMI_SENSOR QTI_BCL_SOC_DRIVER QTI_BCL_PMIC5 QCOM_SPMI_TEMP_ALARM'
+    'drivers/thermal MI_THERMAL_INTERFACE'
+    'drivers/char MSM_ADSPRPC'
+    'drivers/pwm PWM_QTI_LPG'
+    'drivers/rtc RTC_DRV_PM8XXX'
+    'drivers/media/platform/msm/cvp MSM_CVP'
+    'drivers/hid HID_MULTITOUCH'
+    'drivers/soc/qcom/qdsp6v2 MSM_CDSP_LOADER'
+    'drivers/soc/qcom/icnss2 ICNSS2'
+    'drivers/staging/qcacld-3.0 QCA_CLD_WLAN'
+    'techpack/audio'
+    'techpack/camera_venus'
 )
 echo "Output: $out"
 "${core[@]}" haydn_defconfig
@@ -43,11 +64,32 @@ echo "Module build: $run"
 for group in "${groups[@]}"; do
     read -ra fields <<< "$group"
     path=${fields[0]}
-    make -C "$out/core" "${args[@]}" -j"$jobs" M="$src/$path" MO="$run/vendor/$path" modules
+    extra=()
+    [[ -z ${extra_syms:-} ]] || extra+=("KBUILD_EXTRA_SYMBOLS=$extra_syms")
+    make -C "$out/core" "${args[@]}" -j"$jobs" "${extra[@]}" M="$src/$path" MO="$run/vendor/$path" modules
+    symvers="$run/vendor/$path/Module.symvers"
+    if [[ -s $symvers ]]; then
+        extra_syms=${extra_syms:+$extra_syms }$symvers
+    fi
 done
 # The packer rejects missing, extra, duplicate or dependency-inverted entries.
 printf '%s\n' ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
-    qti_amoled_ecm.ko leds-qti-tri-led.ko leds-qpnp-vibrator-ldo.ko \
-    btpower.ko bt_fm_slim.ko > "$run/vendor/load.order"
+    qti_amoled_ecm.ko qti_battery_charger.ko qcom-spmi-wled.ko leds-qti-flash.ko \
+    leds-qti-tri-led.ko leds-qpnp-vibrator-ldo.ko \
+    btpower.ko bt_fm_slim.ko xiaomi_touch.ko focaltech_touch.ko \
+    qcom-hv-haptics.ko sensors_ssc.ko qti_qmi_sensor.ko bcl_soc.ko bcl_pmic5.ko \
+    qcom-spmi-temp-alarm.ko mi_thermal_interface.ko qcom_soc_wdt.ko \
+    pwm-qti-lpg.ko rtc-pm8xxx.ko hid-multitouch.ko cdsp-loader.ko \
+    frpc-adsprpc.ko msm-cvp.ko \
+    cnss_utils.ko wlan_firmware_service_v01.ko device_management_service_v01.ko \
+    cnss_nl.ko cnss2.ko icnss2.ko wlan.ko \
+    wcd_core_dlkm.ko swr_dlkm.ko wcd9xxx_dlkm.ko bolero_cdc_dlkm.ko \
+    swr_ctrl_dlkm.ko wsa883x_dlkm.ko wsa_macro_dlkm.ko rx_macro_dlkm.ko \
+    tx_macro_dlkm.ko mbhc_dlkm.ko wcd937x_dlkm.ko wcd937x_slave_dlkm.ko \
+    wcd938x_dlkm.ko wcd938x_slave_dlkm.ko va_macro_dlkm.ko swr_dmic_dlkm.ko \
+    swr_haptics_dlkm.ko cs35l41_dlkm.ko pinctrl_lpi_dlkm.ko pinctrl_wcd_dlkm.ko \
+    machine_dlkm.ko native_dlkm.ko adsp_loader_dlkm.ko hdmi_dlkm.ko stub_dlkm.ko \
+    camera.ko \
+    > "$run/vendor/load.order"
 python3 -B scripts/haydn/pack.py "$out/core" "$stock" "$vendor" "$run/dist" "$run/vendor"
 echo "Verified image pair: $run/dist"

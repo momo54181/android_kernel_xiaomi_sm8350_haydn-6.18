@@ -12,7 +12,6 @@ header-y += camera_venus/include/uapi/
 endif
 
 ifeq ($(CONFIG_MACH_XIAOMI_HAYDN), y)
-obj-y += camera_venus/
 header-y += camera_venus/include/uapi/
 endif
 

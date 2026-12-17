@@ -362,7 +362,7 @@ KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/ipc/Module
 endif
 
 ifeq ($(KERNEL_BUILD), 1)
-	obj-y += codecs/
+	obj-m += codecs/
 endif
 
 obj-$(CONFIG_SND_SOC_MSM_QDSP6V2_INTF) += q6_dlkm.o

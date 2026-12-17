@@ -68,6 +68,8 @@
 
 #include <linux/regulator/consumer.h>
 
+MODULE_IMPORT_NS("DMA_BUF");
+
 #define SPCOM_LOG_PAGE_CNT 10
 
 #define spcom_ipc_log_string(_x...) do {				\

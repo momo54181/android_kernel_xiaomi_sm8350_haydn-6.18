@@ -18,6 +18,8 @@
 #include "msm_cvp_core.h"
 #include "msm_cvp_common.h"
 #include "msm_cvp_debug.h"
+
+MODULE_IMPORT_NS("DMA_BUF");
 #include "msm_cvp_internal.h"
 #include "msm_cvp_res_parse.h"
 #include "msm_cvp_resources.h"

@@ -1333,11 +1333,13 @@ void msm_pcm_routing_acquire_lock(void)
 {
 	mutex_lock(&routing_lock);
 }
+EXPORT_SYMBOL(msm_pcm_routing_acquire_lock);
 
 void msm_pcm_routing_release_lock(void)
 {
 	mutex_unlock(&routing_lock);
 }
+EXPORT_SYMBOL(msm_pcm_routing_release_lock);
 
 static int msm_pcm_routing_get_app_type_idx(int app_type)
 {

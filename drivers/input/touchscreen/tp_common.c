@@ -16,6 +16,9 @@ struct kobject *touchpanel_kobj;
 TS_ENABLE_FOPS(capacitive_keys)
 TS_ENABLE_FOPS(double_tap)
 TS_ENABLE_FOPS(reversed_keys)
+EXPORT_SYMBOL_GPL(tp_common_set_capacitive_keys_ops);
+EXPORT_SYMBOL_GPL(tp_common_set_double_tap_ops);
+EXPORT_SYMBOL_GPL(tp_common_set_reversed_keys_ops);
 
 static int __init tp_common_init(void)
 {

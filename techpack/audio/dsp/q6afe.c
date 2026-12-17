@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include <linux/module.h>
 /* Copyright (c) 2012-2021, The Linux Foundation. All rights reserved.
  * Copyright (c) 2022, Qualcomm Innovation Center, Inc. All rights reserved.
  * Copyright (C) 2021 XiaoMi, Inc.
@@ -13042,3 +13043,5 @@ int afe_paired_rx_tdm_port_ops(int intf_idx, bool enable, atomic_t *dai_group_re
 	return 0;
 }
 EXPORT_SYMBOL(afe_paired_rx_tdm_port_ops);
+
+MODULE_IMPORT_NS("DMA_BUF");

@@ -93,7 +93,14 @@ ifeq ($(CONFIG_ARCH_SM6150), y)
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/sm6150autoconf.h
 endif
+ifeq ($(KBUILD_EXTMOD),)
 obj-y += soc/
 obj-y += dsp/
 obj-y += ipc/
 obj-y += asoc/
+else
+obj-m += soc/
+obj-m += dsp/
+obj-m += ipc/
+obj-m += asoc/
+endif

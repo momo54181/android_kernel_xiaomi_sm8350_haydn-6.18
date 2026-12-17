@@ -1523,3 +1523,5 @@ void msm_pcm_noirq_exit(void)
 
 MODULE_DESCRIPTION("PCM NOIRQ module platform driver");
 MODULE_LICENSE("GPL v2");
+
+MODULE_IMPORT_NS("DMA_BUF");

@@ -10,7 +10,7 @@
 
 void rimps_force_free_pmu_events(unsigned int flag);
 
-#ifdef CONFIG_QTI_SCMI_MEMLAT_PROTOCOL
+#if IS_ENABLED(CONFIG_QTI_SCMI_MEMLAT_PROTOCOL)
 struct scmi_memlat_vendor_ops {
 	int (*set_cpu_grp)(const struct scmi_protocol_handle *ph,
 			   u32 cpus_mpidr, u32 mon_type);
