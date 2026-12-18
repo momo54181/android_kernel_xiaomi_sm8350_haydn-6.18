@@ -17,6 +17,7 @@ core=(make "${args[@]}" O="$out/core")
 jobs=${JOBS:-7}
 groups=(
     'techpack/display/msm'
+    'techpack/video/msm'
     'drivers/media/rc/xiaomi IR_SPI'
     'drivers/nfc/qti NFC_QTI_I2C'
     'drivers/input/fingerprint/xiaomi_fp FINGERPRINT_XIAOMI_FP'
@@ -78,7 +79,7 @@ for group in "${groups[@]}"; do
     fi
 done
 # The packer rejects missing, extra, duplicate or dependency-inverted entries.
-printf '%s\n' msm_drm.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
+printf '%s\n' msm_drm.ko msm-vidc.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
     qti_amoled_ecm.ko qti_battery_charger.ko qcom-spmi-wled.ko leds-qti-flash.ko \
     leds-qti-tri-led.ko leds-qpnp-vibrator-ldo.ko \
     slimbus.ko slimbus-ngd.ko btpower.ko bt_fm_slim.ko xiaomi_touch.ko focaltech_touch.ko \

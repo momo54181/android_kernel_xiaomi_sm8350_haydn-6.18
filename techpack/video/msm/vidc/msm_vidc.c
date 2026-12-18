@@ -1845,3 +1845,6 @@ int msm_vidc_suspend(int core_id)
 }
 EXPORT_SYMBOL(msm_vidc_suspend);
 
+MODULE_LICENSE("GPL v2");
+MODULE_DESCRIPTION("MSM Video Codec driver");
+MODULE_IMPORT_NS("DMA_BUF");
