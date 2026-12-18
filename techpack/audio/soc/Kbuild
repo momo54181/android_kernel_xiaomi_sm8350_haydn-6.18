@@ -164,6 +164,7 @@ endif
 
 ifdef CONFIG_SND_EVENT
 	SND_EVENT_OBJS += snd_event.o
+	SND_EVENT_OBJS += audio-routing-lock.o
 endif
 
 ifdef CONFIG_WCD_SPI_AC

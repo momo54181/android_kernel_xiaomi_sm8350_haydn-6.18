@@ -85,7 +85,7 @@
 #define STRING_LENGTH_OF_INT 12
 #define MAX_USR_CTRL_CNT 128
 
-static struct mutex routing_lock;
+extern struct mutex routing_lock;
 
 static struct cal_type_data *cal_data[MAX_ROUTING_CAL_TYPES];
 
@@ -1328,18 +1328,6 @@ void msm_pcm_routing_get_fedai_info(int fe_idx, int sess_type,
 		memcpy(fe_dai, &fe_dai_map[fe_idx][sess_type],
 		       sizeof(struct msm_pcm_routing_fdai_data));
 }
-
-void msm_pcm_routing_acquire_lock(void)
-{
-	mutex_lock(&routing_lock);
-}
-EXPORT_SYMBOL(msm_pcm_routing_acquire_lock);
-
-void msm_pcm_routing_release_lock(void)
-{
-	mutex_unlock(&routing_lock);
-}
-EXPORT_SYMBOL(msm_pcm_routing_release_lock);
 
 static int msm_pcm_routing_get_app_type_idx(int app_type)
 {

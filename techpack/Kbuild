@@ -18,8 +18,6 @@ endif
 obj-y += audio/ bootinfo/ dataipa/
 ifeq ($(VENUS_RMNET_MODERN),1)
 obj-y += modern-rmnet/
-else
-obj-y += datarmnet/ datarmnet-ext/
 endif
 obj-y += display/ stub/ video/
 header-y += audio/include/uapi/ display/include/uapi stub/ video/

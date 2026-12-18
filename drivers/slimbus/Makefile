@@ -3,7 +3,10 @@
 # Makefile for kernel SLIMbus framework.
 #
 obj-$(CONFIG_SLIMBUS)			+= slimbus.o
-ifneq ($(CONFIG_SLIMBUS_MSM_NGD),y)
+# The QTI tree ships slimbus.c as a self-contained implementation; the
+# upstream core/messaging/sched/stream split is only used when the
+# satellite controller (SLIMBUS_MSM_NGD) is disabled.
+ifeq ($(CONFIG_SLIMBUS_MSM_NGD),n)
 slimbus-y				:= core.o messaging.o sched.o stream.o
 endif
 

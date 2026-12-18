@@ -24,6 +24,7 @@ groups=(
     'drivers/hwmon SENSORS_QTI_AMOLED_ECM'
     'drivers/power/supply QTI_BATTERY_CHARGER'
     'drivers/leds LEDS_QTI_TRI_LED LEDS_QPNP_VIBRATOR_LDO LEDS_QTI_FLASH'
+    'drivers/slimbus SLIMBUS SLIMBUS_MSM_NGD'
     'drivers/bluetooth MSM_BT_POWER BTFM_SLIM'
     'drivers/input/touchscreen/xiaomi TOUCHSCREEN_XIAOMI_TOUCHFEATURE'
     'drivers/input/touchscreen/focaltech_spi TOUCHSCREEN_FOCALTECH'
@@ -45,6 +46,9 @@ groups=(
     'drivers/staging/qcacld-3.0 QCA_CLD_WLAN'
     'techpack/audio'
     'techpack/camera_venus'
+    'techpack/datarmnet/core'
+    'techpack/datarmnet-ext/offload'
+    'techpack/datarmnet-ext/shs'
 )
 echo "Output: $out"
 "${core[@]}" haydn_defconfig
@@ -76,20 +80,22 @@ done
 printf '%s\n' ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
     qti_amoled_ecm.ko qti_battery_charger.ko qcom-spmi-wled.ko leds-qti-flash.ko \
     leds-qti-tri-led.ko leds-qpnp-vibrator-ldo.ko \
-    btpower.ko bt_fm_slim.ko xiaomi_touch.ko focaltech_touch.ko \
+    slimbus.ko slimbus-ngd.ko btpower.ko bt_fm_slim.ko xiaomi_touch.ko focaltech_touch.ko \
     qcom-hv-haptics.ko sensors_ssc.ko qti_qmi_sensor.ko bcl_soc.ko bcl_pmic5.ko \
     qcom-spmi-temp-alarm.ko mi_thermal_interface.ko qcom_soc_wdt.ko \
     pwm-qti-lpg.ko rtc-pm8xxx.ko hid-multitouch.ko cdsp-loader.ko \
     frpc-adsprpc.ko msm-cvp.ko \
     cnss_utils.ko wlan_firmware_service_v01.ko device_management_service_v01.ko \
     cnss_nl.ko cnss2.ko icnss2.ko wlan.ko \
+    mmhardware_sysfs_dlkm.ko snd_event_dlkm.ko q6_pdr_dlkm.ko q6_notifier_dlkm.ko \
+    us_prox_iio.ko apr_dlkm.ko q6_dlkm.ko platform_dlkm.ko \
     wcd_core_dlkm.ko swr_dlkm.ko wcd9xxx_dlkm.ko bolero_cdc_dlkm.ko \
     swr_ctrl_dlkm.ko wsa883x_dlkm.ko wsa_macro_dlkm.ko rx_macro_dlkm.ko \
     tx_macro_dlkm.ko mbhc_dlkm.ko wcd937x_dlkm.ko wcd937x_slave_dlkm.ko \
     wcd938x_dlkm.ko wcd938x_slave_dlkm.ko va_macro_dlkm.ko swr_dmic_dlkm.ko \
     swr_haptics_dlkm.ko cs35l41_dlkm.ko pinctrl_lpi_dlkm.ko pinctrl_wcd_dlkm.ko \
     machine_dlkm.ko native_dlkm.ko adsp_loader_dlkm.ko hdmi_dlkm.ko stub_dlkm.ko \
-    camera.ko \
+    camera.ko rmnet_ctl.ko rmnet_core.ko rmnet_offload.ko rmnet_shs.ko \
     > "$run/vendor/load.order"
 python3 -B scripts/haydn/pack.py "$out/core" "$stock" "$vendor" "$run/dist" "$run/vendor"
 echo "Verified image pair: $run/dist"
