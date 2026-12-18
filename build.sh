@@ -41,6 +41,7 @@ groups=(
     'drivers/char MSM_ADSPRPC'
     'drivers/pwm PWM_QTI_LPG'
     'drivers/rtc RTC_DRV_PM8XXX'
+    'drivers/media/platform/msm/synx MSM_GLOBAL_SYNX'
     'drivers/media/platform/msm/cvp MSM_CVP'
     'drivers/hid HID_MULTITOUCH'
     'drivers/soc/qcom/qdsp6v2 MSM_CDSP_LOADER'
@@ -48,6 +49,7 @@ groups=(
     'drivers/staging/qcacld-3.0 QCA_CLD_WLAN'
     'techpack/audio'
     'techpack/camera_venus'
+    'drivers/gpu/msm QCOM_KGSL DEVFREQ_GOV_QCOM_ADRENO_TZ DEVFREQ_GOV_QCOM_GPUBW_MON'
     'techpack/datarmnet/core'
     'techpack/datarmnet-ext/offload'
     'techpack/datarmnet-ext/shs'
@@ -79,7 +81,7 @@ for group in "${groups[@]}"; do
     fi
 done
 # The packer rejects missing, extra, duplicate or dependency-inverted entries.
-printf '%s\n' msm_drm.ko msm-vidc.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
+printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko governor_gpubw_mon.ko synx-driver.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
     qti_amoled_ecm.ko qti_battery_charger.ko qcom-spmi-wled.ko leds-qti-flash.ko \
     leds-qti-tri-led.ko leds-qpnp-vibrator-ldo.ko \
     slimbus.ko slimbus-ngd.ko btpower.ko bt_fm_slim.ko xiaomi_touch.ko focaltech_touch.ko \

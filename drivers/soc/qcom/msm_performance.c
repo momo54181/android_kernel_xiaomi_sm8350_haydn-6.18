@@ -921,6 +921,7 @@ void  msm_perf_events_update(enum evt_update_t update_typ,
 	if (evt_typ == MSM_PERF_QUEUE || evt_typ == MSM_PERF_RETIRED)
 		complete(&gfx_evt_arrival);
 }
+EXPORT_SYMBOL_GPL(msm_perf_events_update);
 
 
 static int set_game_start_pid(const char *buf, const struct kernel_param *kp)

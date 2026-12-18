@@ -4060,5 +4060,6 @@ module_init(kgsl_3d_init);
 module_exit(kgsl_3d_exit);
 
 MODULE_DESCRIPTION("3D Graphics driver");
+MODULE_IMPORT_NS("DMA_BUF");
 MODULE_LICENSE("GPL v2");
 MODULE_SOFTDEP("pre: qcom-arm-smmu-mod nvmem_qfprom");
