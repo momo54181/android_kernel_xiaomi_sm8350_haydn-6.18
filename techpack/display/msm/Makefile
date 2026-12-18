@@ -1,10 +1,25 @@
 # SPDX-License-Identifier: GPL-2.0
+ifeq ($(KBUILD_EXTMOD),)
+# The display configuration is supplied by techpack/display/Makefile for the
+# in-tree build. External module builds do not parse that Makefile, so set the
+# same configuration here and turn the display build into a module.
+else
+include $(srctree)/techpack/display/config/lahainadisp.conf
+CONFIG_DISPLAY_BUILD := m
+KBUILD_CPPFLAGS += -include $(srctree)/techpack/display/config/lahainadispconf.h
+endif
+
 ccflags-y := -I$(srctree)/include/drm -I$(srctree)/techpack/display/msm -I$(srctree)/techpack/display/msm/dsi -I$(srctree)/techpack/display/msm/dp
 ccflags-y += -I$(srctree)/techpack/display/msm/sde
 ccflags-y += -I$(srctree)/techpack/display/rotator
 ccflags-y += -I$(srctree)/techpack/display/hdcp
 ccflags-y += -I$(srctree)/drivers/clk/qcom/
 ccflags-y += -I$(srctree)/techpack/display/msm/mi_disp
+ifeq ($(KBUILD_EXTMOD),)
+else
+ccflags-y += -I$(srctree)/techpack/display/include/uapi/display \
+	-I$(srctree)/techpack/display/include
+endif
 
 msm_drm-$(CONFIG_DRM_MSM_DP) += dp/msm_dp_legacy_helper.o \
 	dp/dp_altmode.o \
