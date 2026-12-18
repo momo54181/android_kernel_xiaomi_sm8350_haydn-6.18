@@ -18,7 +18,10 @@ PAGE = 4096
 MODULE_DIR = 'lib/modules/6.18'
 # Fixed, previously verified, unpatched Haydn inputs. Preserve AVB properties and DTB.
 BASES = {
-    'boot': '5824b3dfeb937847bbd83d09c11d6f1be27ef0bd7fded4cb84fcd02b39f0cc7c',
+    # KernelSU-patched boot: the ramdisk carries init/init.real, kernelsu.ko
+    # and ksu_config (bundled=1), so every build keeps KernelSU without
+    # re-flashing an AnyKernel3 zip.
+    'boot': 'bb42a65d874d0b77b52825f6099b8f007d895c1f4631053074d9fa4ac593d79d',
     'vendor_boot': 'c97199e8945b2f0f77c0b225f7b787c1a44229d559bdbb8e9cc415bb3987c948',
 }
 
@@ -109,7 +112,11 @@ def pack_image(source, target, modules, kernel):
         offset = PAGE + align(oldsize)
         ramdisk = image[offset:offset+size]
         files, *_ = records(gzip.decompress(ramdisk))
-        require(files['init'] == b'/system/bin/init', 'unexpected boot init')
+        # Clean boot: init is the literal init path. KernelSU boot: init is the
+        # patched ELF and the real init is linked as init.real.
+        require(files.get('init') in (b'/system/bin/init',) or
+                (files.get('init', b'')[:4] == b'\x7fELF' and 'init.real' in files),
+                'unexpected boot init')
         struct.pack_into('<I', header, 8, len(kernel))
         blocks = {'kernel': kernel, 'ramdisk': ramdisk}
     else:

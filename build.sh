@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 src=$PWD
 export PATH="${TOOLCHAIN_BIN:-/run/media/momo5418/Data/Android/kernel/kernel_workspace/clang-aosp/bin}:$PATH"
 out=${OUT_DIR:-/run/media/momo5418/Data/Android/kernel/haydn-modular}
-stock=${CLEAN_BOOT:-$src/../../refs/haydn-v2-clean/boot_a-haydn-v2-clean.img}
+stock=${CLEAN_BOOT:-$src/../../refs/haydn-boot-ksu/boot_a-ksu.img}
 vendor=${VENDOR_BOOT:-/run/media/momo5418/Data-ext4/haydn-gki-618/r3/vendor_boot_a-original.img}
 [[ $out = /* && $out != / && -f $stock && -f $vendor ]] || exit 2
 mkdir -p "$out/core"
