@@ -31,9 +31,6 @@ groups=(
     'drivers/input/touchscreen/focaltech_spi TOUCHSCREEN_FOCALTECH'
     'drivers/video/backlight BACKLIGHT_QCOM_SPMI_WLED'
     'drivers/input/misc INPUT_QCOM_HV_HAPTICS'
-    'drivers/net/wireless/cnss_utils CNSS_UTILS CNSS_QMI_SVC'
-    'drivers/net/wireless/cnss_genl CNSS_GENL'
-    'drivers/net/wireless/cnss2 CNSS2'
     'drivers/soc/qcom SENSORS_SSC QCOM_SOC_WATCHDOG'
     'drivers/thermal/qcom QTI_QMI_SENSOR QTI_BCL_SOC_DRIVER QTI_BCL_PMIC5 QCOM_SPMI_TEMP_ALARM'
     'drivers/thermal MI_THERMAL_INTERFACE'
@@ -44,8 +41,6 @@ groups=(
     'drivers/media/platform/msm/cvp MSM_CVP'
     'drivers/hid HID_MULTITOUCH'
     'drivers/soc/qcom/qdsp6v2 MSM_CDSP_LOADER'
-    'drivers/soc/qcom/icnss2 ICNSS2'
-    'drivers/staging/qcacld-3.0 QCA_CLD_WLAN'
     'techpack/audio'
     'techpack/camera_venus'
     'drivers/gpu/msm QCOM_KGSL DEVFREQ_GOV_QCOM_ADRENO_TZ DEVFREQ_GOV_QCOM_GPUBW_MON'
@@ -88,8 +83,6 @@ printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko gover
     qcom-spmi-temp-alarm.ko mi_thermal_interface.ko qcom_soc_wdt.ko \
     pwm-qti-lpg.ko rtc-pm8xxx.ko hid-multitouch.ko cdsp-loader.ko \
     frpc-adsprpc.ko msm-cvp.ko \
-    cnss_utils.ko wlan_firmware_service_v01.ko device_management_service_v01.ko \
-    cnss_nl.ko cnss2.ko icnss2.ko wlan.ko \
     mmhardware_sysfs_dlkm.ko snd_event_dlkm.ko q6_pdr_dlkm.ko q6_notifier_dlkm.ko \
     us_prox_iio.ko apr_dlkm.ko q6_dlkm.ko platform_dlkm.ko \
     wcd_core_dlkm.ko swr_dlkm.ko wcd9xxx_dlkm.ko bolero_cdc_dlkm.ko \
