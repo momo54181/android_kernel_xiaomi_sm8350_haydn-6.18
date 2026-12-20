@@ -22,7 +22,6 @@ groups=(
     'drivers/nfc/qti NFC_QTI_I2C'
     'drivers/input/fingerprint/xiaomi_fp FINGERPRINT_XIAOMI_FP'
     'drivers/input/fingerprint/fpc_tee FINGERPRINT_FPC_TEE'
-    'drivers/input/misc/aw8697_haptic INPUT_AW8697_HAPTIC'
     'drivers/hwmon SENSORS_QTI_AMOLED_ECM'
     'drivers/power/supply QTI_BATTERY_CHARGER'
     'drivers/leds LEDS_QTI_TRI_LED LEDS_QPNP_VIBRATOR_LDO LEDS_QTI_FLASH'
@@ -81,7 +80,7 @@ for group in "${groups[@]}"; do
     fi
 done
 # The packer rejects missing, extra, duplicate or dependency-inverted entries.
-printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko governor_gpubw_mon.ko synx-driver.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko aw8697-haptic.ko \
+printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko governor_gpubw_mon.ko synx-driver.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko \
     qti_amoled_ecm.ko qti_battery_charger.ko qcom-spmi-wled.ko leds-qti-flash.ko \
     leds-qti-tri-led.ko leds-qpnp-vibrator-ldo.ko \
     slimbus.ko slimbus-ngd.ko btpower.ko bt_fm_slim.ko xiaomi_touch.ko focaltech_touch.ko \
