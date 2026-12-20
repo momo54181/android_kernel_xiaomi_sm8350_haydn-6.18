@@ -177,7 +177,11 @@ static inline u64 walt_rq_clock(struct rq *rq)
 
 static unsigned int walt_cpu_high_irqload;
 
-static __read_mostly unsigned int sched_io_is_busy = 1;
+/* IO-heavy workloads (app installs, media scans) push cluster frequency up
+ * even when the CPUs are idle waiting on storage; default it to 0. Still
+ * tunable at runtime via the existing sysctl for the old behaviour.
+ */
+static __read_mostly unsigned int sched_io_is_busy = 0;
 
 /* Window size (in ns) */
 static __read_mostly unsigned int new_sched_ravg_window = DEFAULT_SCHED_RAVG_WINDOW;
