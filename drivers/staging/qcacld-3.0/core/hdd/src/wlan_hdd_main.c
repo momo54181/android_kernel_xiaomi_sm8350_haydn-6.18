@@ -5454,9 +5454,9 @@ static QDF_STATUS hdd_register_interface(struct hdd_adapter *adapter, bool rtnl_
 			}
 		}
 
-		ret = register_netdevice(dev);
+		ret = cfg80211_register_netdevice(dev);
 		if (ret) {
-			hdd_err("register_netdevice(%s) failed, err = 0x%x",
+			hdd_err("cfg80211_register_netdevice(%s) failed, err = 0x%x",
 				dev->name, ret);
 			return QDF_STATUS_E_FAILURE;
 		}
@@ -6165,7 +6165,7 @@ static void hdd_cleanup_adapter(struct hdd_context *hdd_ctx,
 
 	if (test_bit(NET_DEVICE_REGISTERED, &adapter->event_flags)) {
 		if (rtnl_held)
-			unregister_netdevice(dev);
+			cfg80211_unregister_netdevice(dev);
 		else
 			unregister_netdev(dev);
 		/*
