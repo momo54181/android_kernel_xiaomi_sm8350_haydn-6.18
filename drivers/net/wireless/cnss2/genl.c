@@ -71,6 +71,9 @@ static struct genl_multicast_group cnss_genl_mcast_grp[] = {
 	},
 };
 
+/* Registration spans the platform driver's lifetime. */
+static bool cnss_genl_registered;
+
 static struct genl_family cnss_genl_family = {
 	.id = 0,
 	.hdrsize = 0,
@@ -165,6 +168,9 @@ int cnss_genl_send_msg(void *buff, u8 type, char *file_name, u32 total_size)
 	u8 end = 0;
 	u8 retry;
 
+	if (!READ_ONCE(cnss_genl_registered))
+		return -ENODEV;
+
 	cnss_pr_dbg("type: %u, total_size: %x\n", type, total_size);
 
 	while (remaining) {
@@ -207,10 +213,16 @@ int cnss_genl_init(void)
 		return ret;
 	}
 
+	WRITE_ONCE(cnss_genl_registered, true);
+	pr_info("registered %s before platform probe\n", CNSS_GENL_FAMILY_NAME);
 	return 0;
 }
 
 void cnss_genl_exit(void)
 {
-	genl_unregister_family(&cnss_genl_family);
+	/* Device removal has already drained platform work. */
+	if (READ_ONCE(cnss_genl_registered)) {
+		WRITE_ONCE(cnss_genl_registered, false);
+		genl_unregister_family(&cnss_genl_family);
+	}
 }
