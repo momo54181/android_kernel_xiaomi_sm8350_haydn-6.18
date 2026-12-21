@@ -833,6 +833,27 @@ static int hdd_stop_bss_link(struct hdd_adapter *adapter)
 	return errno;
 }
 
+struct hdd_chan_change_work {
+	struct wiphy_work work;
+	struct net_device *dev;
+	struct cfg80211_chan_def chandef;
+};
+
+static void hdd_chan_change_work_fn(struct wiphy *wiphy,
+				    struct wiphy_work *work)
+{
+	struct hdd_chan_change_work *cw = container_of(work,
+					       struct hdd_chan_change_work,
+					       work);
+	struct net_device *dev = cw->dev;
+
+	if (dev && dev->reg_state == NETREG_REGISTERED &&
+	    dev->ieee80211_ptr && dev->ieee80211_ptr->registered)
+		cfg80211_ch_switch_notify(dev, &cw->chandef, 0);
+	dev_put(dev);
+	kfree(cw);
+}
+
 QDF_STATUS hdd_chan_change_notify(struct hdd_adapter *adapter,
 		struct net_device *dev,
 		struct hdd_chan_change_params chan_change,
@@ -840,6 +861,7 @@ QDF_STATUS hdd_chan_change_notify(struct hdd_adapter *adapter,
 {
 	struct ieee80211_channel *chan;
 	struct cfg80211_chan_def chandef;
+	struct hdd_chan_change_work *cw;
 	enum nl80211_channel_type channel_type;
 	uint32_t freq;
 	mac_handle_t mac_handle = adapter->hdd_ctx->mac_handle;
@@ -914,9 +936,17 @@ QDF_STATUS hdd_chan_change_notify(struct hdd_adapter *adapter,
 	hdd_debug("notify: chan:%d width:%d freq1:%d freq2:%d",
 		  chandef.chan->center_freq, chandef.width,
 		  chandef.center_freq1, chandef.center_freq2);
-	wiphy_lock(adapter->wdev.wiphy);
-	cfg80211_ch_switch_notify(dev, &chandef, 0);
-	wiphy_unlock(adapter->wdev.wiphy);
+
+	cw = kzalloc(sizeof(*cw), GFP_ATOMIC);
+	if (!cw) {
+		hdd_err("failed to allocate chan change work");
+		return QDF_STATUS_E_NOMEM;
+	}
+	cw->dev = dev;
+	cw->chandef = chandef;
+	dev_hold(dev);
+	wiphy_work_init(&cw->work, hdd_chan_change_work_fn);
+	wiphy_work_queue(adapter->wdev.wiphy, &cw->work);
 
 	return QDF_STATUS_SUCCESS;
 }

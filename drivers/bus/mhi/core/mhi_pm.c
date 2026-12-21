@@ -1442,6 +1442,7 @@ int mhi_pm_resume(struct mhi_controller *mhi_cntrl)
 
 	ret = wait_event_timeout(mhi_cntrl->state_event,
 				 mhi_cntrl->dev_state == MHI_STATE_M0 ||
+				 mhi_cntrl->dev_state == MHI_STATE_M2 ||
 				 MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state),
 				 msecs_to_jiffies(mhi_cntrl->timeout_ms));
 
@@ -1526,6 +1527,19 @@ int mhi_pm_fast_resume(struct mhi_controller *mhi_cntrl, bool notify_client)
 			MHI_ERR("Unable to access EP Config space\n");
 			write_unlock_irq(&mhi_cntrl->pm_lock);
 			tasklet_enable(&mhi_cntrl->mhi_event->task);
+
+			/*
+			 * PCIe link is down and EP config space is inaccessible.
+			 * Returning -EIO alone leaves MHI stuck in M3_FAST and CNSS
+			 * never enters full power-down/power-up recovery.
+			 */
+			if (notify_client) {
+				MHI_ERR("Link is down, notify client FATAL_ERROR\n");
+				mhi_cntrl->status_cb(mhi_cntrl,
+						     mhi_cntrl->priv_data,
+						     MHI_CB_FATAL_ERROR);
+				wake_up_all(&mhi_cntrl->state_event);
+			}
 			return -EIO;
 		}
 

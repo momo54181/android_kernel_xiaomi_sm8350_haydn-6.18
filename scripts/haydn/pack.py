@@ -21,7 +21,7 @@ BASES = {
     # KernelSU-patched boot: the ramdisk carries init/init.real, kernelsu.ko
     # and ksu_config (bundled=1), so every build keeps KernelSU without
     # re-flashing an AnyKernel3 zip.
-    'boot': 'bb42a65d874d0b77b52825f6099b8f007d895c1f4631053074d9fa4ac593d79d',
+    'boot': 'f0b56858687b70882c6fdbe236b0633e5557f058aefebf941895ba7134fc86f2',
     'vendor_boot': 'c97199e8945b2f0f77c0b225f7b787c1a44229d559bdbb8e9cc415bb3987c948',
 }
 
@@ -78,8 +78,61 @@ def record(name, inode, data=None):
     return header + bytes(-len(header) % 4) + data + bytes(-len(data) % 4)
 
 
+def strip_records(raw, prefix):
+    out = bytearray()
+    offset = 0
+    while offset + 110 <= len(raw):
+        start = offset
+        require(raw[start:start+6] == b'070701', 'bad newc header')
+        fields = [int(raw[i:i+8], 16) for i in range(start + 6, start + 110, 8)]
+        end = start + 110 + fields[11]
+        name = raw[start + 110:end]
+        require(name.endswith(b'\0') and b'\0' not in name[:-1], 'bad newc name')
+        nm = name[:-1].decode()
+        begin = align(end, 4)
+        offset = align(begin + fields[6], 4)
+        require(offset <= len(raw), 'truncated newc record')
+        if nm == 'TRAILER!!!':
+            out.extend(raw[start:offset])
+            return bytes(out)
+        if nm == prefix or nm.startswith(prefix + '/'):
+            continue
+        out.extend(raw[start:offset])
+    raise ValueError('missing newc trailer')
+
+
+
+def replace_record_data(raw, target, data):
+    out = bytearray()
+    offset = 0
+    found = False
+    while offset + 110 <= len(raw):
+        start = offset
+        require(raw[start:start+6] == b"070701", "bad newc header")
+        fields = [int(raw[i:i+8], 16) for i in range(start + 6, start + 110, 8)]
+        end = start + 110 + fields[11]
+        name = raw[start + 110:end]
+        require(name.endswith(b"\0") and b"\0" not in name[:-1], "bad newc name")
+        nm = name[:-1].decode()
+        begin = align(end, 4)
+        offset = align(begin + fields[6], 4)
+        require(offset <= len(raw), "truncated newc record")
+        if nm == "TRAILER!!!":
+            out.extend(raw[start:offset])
+            require(found, f"missing ramdisk entry: {target}")
+            return bytes(out)
+        if nm == target:
+            fields[6] = len(data)
+            header = b"070701" + b"".join(f"{v:08x}".encode() for v in fields) + name
+            out.extend(header + bytes(-len(header) % 4) + data + bytes(-len(data) % 4))
+            found = True
+        else:
+            out.extend(raw[start:offset])
+    raise ValueError("missing newc trailer")
+
 def vendor_archive(ramdisk, modules):
     raw = gzip.decompress(ramdisk)
+    raw = strip_records(raw, 'lib/modules/5.4-gki')
     entries, pos, trailer, inode = records(raw)
     require('lib/modules' in entries and MODULE_DIR not in entries, 'unexpected vendor layout')
     result = bytearray(raw[:pos])
@@ -117,7 +170,13 @@ def pack_image(source, target, modules, kernel):
         require(files.get('init') in (b'/system/bin/init',) or
                 (files.get('init', b'')[:4] == b'\x7fELF' and 'init.real' in files),
                 'unexpected boot init')
+        ksu_path = os.environ.get("KERNELSU_KO")
+        if ksu_path:
+            raw = replace_record_data(gzip.decompress(ramdisk), "kernelsu.ko",
+                                      Path(ksu_path).read_bytes())
+            ramdisk = gzip.compress(raw, compresslevel=9, mtime=0)
         struct.pack_into('<I', header, 8, len(kernel))
+        struct.pack_into('<I', header, 12, len(ramdisk))
         blocks = {'kernel': kernel, 'ramdisk': ramdisk}
     else:
         oldsize = struct.unpack_from('<I', header, 24)[0]
