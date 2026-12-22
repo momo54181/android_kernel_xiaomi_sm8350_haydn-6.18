@@ -1033,7 +1033,11 @@ static int pci_pm_resume(struct device *dev)
 	 * This is necessary for the suspend error path in which resume is
 	 * called without restoring the standard config registers of the device.
 	 */
-	if (pci_dev->state_saved)
+	if (pci_dev->state_saved
+#ifdef CONFIG_PCI_QTI
+	    && !pci_dev->no_d3hot
+#endif
+	   )
 		pci_restore_standard_config(pci_dev);
 
 	pci_resume_ptm(pci_dev);
