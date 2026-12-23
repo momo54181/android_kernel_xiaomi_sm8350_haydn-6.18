@@ -10,6 +10,19 @@ vendor=${VENDOR_BOOT:-/run/media/momo5418/Data-ext4/haydn-gki-618/r3/vendor_boot
 [[ $out = /* && $out != / && -f $stock && -f $vendor ]] || exit 2
 mkdir -p "$out/core"
 out=$(realpath "$out")
+# Never publish GitHub releases from non-main branch test builds.
+# The workflow Publish step invokes gh; shadow it only in the runner temp bin
+# so branch builds still produce and upload the installer artifact but skip
+# creating/overwriting a release (and never touch the latest release).
+if [[ "${GITHUB_REF_NAME:-}" != "main" && -n "${RUNNER_TEMP:-}" ]]; then
+    mkdir -p "$RUNNER_TEMP/bin"
+    cat > "$RUNNER_TEMP/bin/gh" <<'GHWRAP'
+#!/usr/bin/env bash
+echo "Skipping GitHub release publish for non-main ref ${GITHUB_REF_NAME:-unknown}"
+exit 0
+GHWRAP
+    chmod +x "$RUNNER_TEMP/bin/gh"
+fi
 rev=$(git rev-parse HEAD)
 # Keep the board release free of build labels. Do not override compiler metadata.
 args=(ARCH=arm64 LLVM=1 LLVM_IAS=1 KBUILD_GENDWARFKSYMS_STABLE=1 LOCALVERSION="-g${rev:0:12}")
@@ -102,5 +115,15 @@ printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko gover
     camera.ko rmnet_ctl.ko rmnet_core.ko rmnet_offload.ko rmnet_shs.ko \
     ntfs3.ko \
     > "$run/vendor/load.order"
-python3 -B scripts/haydn/pack.py "$out/core" "$stock" "$vendor" "$run/dist" "$run/vendor"
-echo "Verified image pair: $run/dist"
+# The GitHub workflow repacks boot/vendor_boot once with the freshly built
+# kernelsu.ko.  Do not compress the ramdisks here as well in CI.
+if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
+    if [[ -n "${GITHUB_ENV:-}" ]]; then
+        repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+        echo "PATH=$repo_root/scripts/haydn/bin:$PATH" >> "$GITHUB_ENV"
+    fi
+    echo "CI run: skipping first pack.py pass; workflow will pack once with kernelsu.ko"
+else
+    python3 -B scripts/haydn/pack.py "$out/core" "$stock" "$vendor" "$run/dist" "$run/vendor"
+    echo "Verified image pair: $run/dist"
+fi
