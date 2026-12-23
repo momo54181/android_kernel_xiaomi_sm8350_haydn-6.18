@@ -6,7 +6,6 @@
 #ifndef _ZCOMP_H_
 #define _ZCOMP_H_
 #include <linux/cpuhotplug.h>
-#include <linux/local_lock.h>
 
 extern enum cpuhp_state zcomp_cpuhp_state;
 
@@ -41,8 +40,7 @@ struct zcomp_backend_ops {
 };
 
 struct zcomp_strm {
-	/* Stream members are protected by ->lock. */
-	local_lock_t lock;
+	/* Stream members are protected by preemption disable. */
 	/* compression/decompression buffer */
 	void *buffer;
 	/* scratch page for spanning zsmalloc objects */

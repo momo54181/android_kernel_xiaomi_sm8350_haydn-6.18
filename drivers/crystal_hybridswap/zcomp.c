@@ -4,6 +4,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/preempt.h>
 #include <linux/string.h>
 #include <linux/err.h>
 #include <linux/slab.h>
@@ -401,13 +402,13 @@ ssize_t zcomp_available_show(const char *comp, char *buf)
 
 struct zcomp_strm *zcomp_stream_get(struct zcomp *comp)
 {
-	local_lock(&comp->stream->lock);
+	preempt_disable();
 	return this_cpu_ptr(comp->stream);
 }
 
 void zcomp_stream_put(struct zcomp_strm *zstrm)
 {
-	__local_unlock(&zstrm->lock);
+	preempt_enable();
 }
 
 int zcomp_compress(struct zcomp_strm *zstrm,
@@ -500,7 +501,6 @@ int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
 	int ret;
 
 	zstrm = per_cpu_ptr(comp->stream, cpu);
-	local_lock_init(&zstrm->lock);
 
 	ret = zcomp_strm_init(zstrm, comp);
 	if (ret)
