@@ -73,6 +73,7 @@ static DEFINE_MUTEX(zram_index_mutex);
 static int zram_major;
 enum cpuhp_state zcomp_cpuhp_state = CPUHP_INVALID;
 static const char *default_compressor = CONFIG_CRYSTAL_HYBRIDSWAP_ZRAM_DEF_COMP;
+static void zram_destroy_comps(struct zram *zram);
 #ifdef CONFIG_CRYSTAL_HYBRIDSWAP_ZRAM_WRITEBACK
 static struct workqueue_struct *zram_read_wq;
 #endif
