@@ -26,7 +26,7 @@
 #endif // #ifdef CONFIG_KSU_SUSFS
 
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-extern __attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode, const struct qstr *name);
+extern __attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode);
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 
 /*
@@ -214,7 +214,7 @@ static bool fillonedir(struct dir_context *ctx, const char *name, int namlen,
 	if (!inode) {
 		goto orig_flow;
 	}
-	if (susfs_is_inode_sus_path(inode, NULL)) {
+	if (susfs_is_inode_sus_path(inode)) {
 		iput(inode);
 		return true;
 	}
@@ -326,7 +326,7 @@ static bool filldir(struct dir_context *ctx, const char *name, int namlen,
 	if (!inode) {
 		goto orig_flow;
 	}
-	if (susfs_is_inode_sus_path(inode, NULL)) {
+	if (susfs_is_inode_sus_path(inode)) {
 		iput(inode);
 		return true;
 	}
@@ -433,7 +433,7 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
 	if (!inode) {
 		goto orig_flow;
 	}
-	if (susfs_is_inode_sus_path(inode, NULL)) {
+	if (susfs_is_inode_sus_path(inode)) {
 		iput(inode);
 		return true;
 	}
@@ -544,7 +544,7 @@ static bool compat_fillonedir(struct dir_context *ctx, const char *name,
 	if (!inode) {
 		goto orig_flow;
 	}
-	if (susfs_is_inode_sus_path(inode, NULL)) {
+	if (susfs_is_inode_sus_path(inode)) {
 		iput(inode);
 		return true;
 	}
@@ -649,7 +649,7 @@ static bool compat_filldir(struct dir_context *ctx, const char *name, int namlen
 	if (!inode) {
 		goto orig_flow;
 	}
-	if (susfs_is_inode_sus_path(inode, NULL)) {
+	if (susfs_is_inode_sus_path(inode)) {
 		iput(inode);
 		return true;
 	}

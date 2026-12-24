@@ -321,6 +321,7 @@ static inline bool susfs_is_sdcardfs_inode_sus_path(struct inode *inode, uid_t u
 
 void susfs_add_sus_path(void __user **user_info) {
 	struct st_susfs_sus_path info = {0};
+	struct st_susfs_sus_path_list *new_list = NULL;
 	struct path path;
 	struct inode *inode = NULL;
 	struct fuse_inode *fi = NULL;
@@ -363,6 +364,15 @@ void susfs_add_sus_path(void __user **user_info) {
 	SUSFS_LOGI("flagged AS_FLAGS_SUS_PATH on pathname: '%s', ino: '%lu', inode->i_mapping->flags: 0x%lx\n",
 				info.target_pathname, inode->i_ino, inode->i_mapping->flags);
 	info.err = 0;
+	new_list = kzalloc(sizeof(*new_list), GFP_KERNEL);
+	if (new_list) {
+		strscpy(new_list->info.target_pathname, info.target_pathname, SUSFS_MAX_LEN_PATHNAME - 1);
+		strscpy(new_list->target_pathname, info.target_pathname, SUSFS_MAX_LEN_PATHNAME - 1);
+		INIT_LIST_HEAD(&new_list->list);
+		mutex_lock(&susfs_mutex_lock_sus_path);
+		list_add_tail_rcu(&new_list->list, &LH_SUS_PATH_LOOP);
+		mutex_unlock(&susfs_mutex_lock_sus_path);
+	}
 out_path_put_path:
 	path_put(&path);
 out_copy_to_user:
@@ -453,17 +463,13 @@ static void susfs_run_sus_path_loop(void) {
 }
 
 
-__attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode, const struct qstr *name)
+__attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode)
 {
 	uid_t uid = current_uid().val % 100000;
 	struct fuse_inode *fi = NULL;
 	bool hide_sdcardfs = false;
 
 	if (uid < 10000) {
-		return false;
-	}
-	if (!name || name->len != susfs_fake_qstr_name.len ||
-	    memcmp(name->name, susfs_fake_qstr_name.name, name->len)) {
 		return false;
 	}
 
