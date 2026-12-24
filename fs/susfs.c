@@ -272,6 +272,7 @@ static LIST_HEAD(LH_SUS_PATH_LOOP);
 const struct qstr susfs_fake_qstr_name = QSTR_INIT("..5.u.S", 7); // used to re-test the dcache lookup, make sure you don't have file named like this!!
 
 bool susfs_is_uid_allowed_for_sus_path(uid_t uid);
+static void susfs_run_sus_path_loop(void);
 
 /*
  * sdcardfs: on devices that still use it (old android, or Android/data and obb
@@ -417,8 +418,6 @@ out_copy_to_user:
 	}
 	SUSFS_LOGI("CMD_SUSFS_ADD_SUS_PATH_LOOP -> ret: %d\n", info.err);
 }
-
-static void susfs_run_sus_path_loop(void);
 
 static void susfs_run_sus_path_loop(void) {
 	struct st_susfs_sus_path_list *cursor = NULL;
