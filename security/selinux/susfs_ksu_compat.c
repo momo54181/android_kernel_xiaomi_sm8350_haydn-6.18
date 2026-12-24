@@ -99,6 +99,10 @@ void setup_selinux(const char *domain, struct cred *cred)
 	err = security_secctx_to_secid(domain, strlen(domain), &sid);
 	if (err)
 		return;
+	if (!strcmp(domain, SUSFS_KSU_DOMAIN)) {
+		susfs_cached_su_sid = sid;
+		susfs_ksu_sid = sid;
+	}
 	tsec->sid = sid;
 	tsec->create_sid = 0;
 	tsec->keycreate_sid = 0;

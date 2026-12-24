@@ -48,7 +48,7 @@
 #include "mount.h"
 
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-extern __attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode);
+extern __attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode, const struct qstr *name);
 extern const struct qstr susfs_fake_qstr_name;
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 #ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
@@ -1682,7 +1682,7 @@ static struct dentry *lookup_dcache(const struct qstr *name,
 		}
 	}
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-	if (dentry && !IS_ERR(dentry) && dentry->d_inode && susfs_is_inode_sus_path(dentry->d_inode)) {
+	if (dentry && !IS_ERR(dentry) && dentry->d_inode && susfs_is_inode_sus_path(dentry->d_inode, &nd->last)) {
 		if (d_in_lookup(dentry))
 			d_lookup_done(dentry);
 		dput(dentry);
@@ -1745,7 +1745,7 @@ found:
 	}
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	if (unlikely(dentry) && !IS_ERR(dentry) && dentry->d_inode && !found_sus_path &&
-		susfs_is_inode_sus_path(dentry->d_inode))
+		susfs_is_inode_sus_path(dentry->d_inode, &nd->last))
 	{
 		if (d_in_lookup(dentry))
 			d_lookup_done(dentry);
@@ -1791,7 +1791,7 @@ static struct dentry *lookup_fast(struct nameidata *nd)
 		dentry = __d_lookup_rcu(parent, &nd->last, &nd->next_seq);
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 		if (is_nd_state_lookup_last_and_open_last && dentry && !IS_ERR(dentry) && dentry->d_inode &&
-			susfs_is_inode_sus_path(dentry->d_inode))
+			susfs_is_inode_sus_path(dentry->d_inode, &nd->last))
 		{
 			if (d_in_lookup(dentry))
 				d_lookup_done(dentry);
@@ -1825,7 +1825,7 @@ static struct dentry *lookup_fast(struct nameidata *nd)
 		dentry = __d_lookup(parent, &nd->last);
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 		if (is_nd_state_lookup_last_and_open_last && dentry && !IS_ERR(dentry) && dentry->d_inode &&
-			susfs_is_inode_sus_path(dentry->d_inode))
+			susfs_is_inode_sus_path(dentry->d_inode, &nd->last))
 		{
 			if (d_in_lookup(dentry))
 				d_lookup_done(dentry);
@@ -1896,7 +1896,7 @@ retry:
 	}
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	if (is_nd_flags_lookup_last && !found_sus_path && dentry && !IS_ERR(dentry) && dentry->d_inode &&
-		susfs_is_inode_sus_path(dentry->d_inode))
+		susfs_is_inode_sus_path(dentry->d_inode, &nd->last))
 	{
 		if (d_in_lookup(dentry))
 			d_lookup_done(dentry);
@@ -2557,7 +2557,7 @@ static int link_path_walk(const char *name, struct nameidata *nd)
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 		struct dentry *dentry = nd->path.dentry;
 
-		if (dentry->d_inode && susfs_is_inode_sus_path(dentry->d_inode)) {
+		if (dentry->d_inode && susfs_is_inode_sus_path(dentry->d_inode, &nd->last)) {
 			// - No need to dput() here
 			// - return -ENOENT here since it is walking the sub path of sus path
 			return -ENOENT;
@@ -3823,7 +3823,7 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
 	dentry = d_lookup(dir, &nd->last);
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	if (is_nd_state_open_last && dentry && !IS_ERR(dentry) && dentry->d_inode &&
-		susfs_is_inode_sus_path(dentry->d_inode))
+		susfs_is_inode_sus_path(dentry->d_inode, &nd->last))
 	{
 		if (d_in_lookup(dentry))
 			d_lookup_done(dentry);

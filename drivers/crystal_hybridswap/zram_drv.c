@@ -3071,10 +3071,77 @@ static int __comp_algorithm_store(struct zram *zram, u32 prio, const char *buf)
 
 	down_write(&zram->init_lock);
 	if (init_done(zram)) {
+		u32 p;
+		struct zcomp *new_comp;
+		int err;
+
+		/* Only safe when swap is off and no pages are stored in this zram. */
+		if (prio != ZRAM_PRIMARY_COMP ||
+		    disk_openers(zram->disk) || zram->claim ||
+		    atomic64_read(&zram->stats.pages_stored) ||
+		    (IS_ENABLED(CONFIG_CRYSTAL_HYBRIDSWAP_ZRAM_WRITEBACK) &&
+		     atomic64_read(&zram->stats.bd_count))) {
+			up_write(&zram->init_lock);
+			kfree(compressor);
+			pr_info("Can't change algorithm for initialized device\n");
+			return -EBUSY;
+		}
+
+		mutex_lock(&zram->sddc_lifecycle_lock);
+		sync_blockdev(zram->disk->part0);
+		crystal_sddc_stop(zram);
+		crystal_sddc_destroy(zram);
+		zram_destroy_comps(zram);
+		comp_algorithm_set(zram, prio, compressor);
+		for (p = 0; p < ZRAM_MAX_COMPS; p++) {
+			if (!zram->comp_algs[p])
+				continue;
+			new_comp = zcomp_create(zram->comp_algs[p]);
+			if (IS_ERR(new_comp)) {
+				err = PTR_ERR(new_comp);
+				pr_err("Cannot initialise %s compressing backend\n",
+				       zram->comp_algs[p]);
+				zram_destroy_comps(zram);
+				comp_algorithm_set(zram, ZRAM_PRIMARY_COMP,
+						   default_compressor);
+				for (p = 0; p < ZRAM_MAX_COMPS; p++) {
+					if (!zram->comp_algs[p])
+						continue;
+					new_comp = zcomp_create(zram->comp_algs[p]);
+					if (!IS_ERR(new_comp)) {
+						zram->comps[p] = new_comp;
+						zram->num_active_comps++;
+					}
+				}
+				crystal_sddc_create(zram, zram->disksize >> PAGE_SHIFT);
+				mutex_unlock(&zram->sddc_lifecycle_lock);
+				up_write(&zram->init_lock);
+				return err;
+			}
+			zram->comps[p] = new_comp;
+			zram->num_active_comps++;
+		}
+		err = crystal_sddc_create(zram, zram->disksize >> PAGE_SHIFT);
+		mutex_unlock(&zram->sddc_lifecycle_lock);
+		if (err) {
+			zram_destroy_comps(zram);
+			comp_algorithm_set(zram, ZRAM_PRIMARY_COMP,
+					   default_compressor);
+			for (p = 0; p < ZRAM_MAX_COMPS; p++) {
+				if (!zram->comp_algs[p])
+					continue;
+				new_comp = zcomp_create(zram->comp_algs[p]);
+				if (!IS_ERR(new_comp)) {
+					zram->comps[p] = new_comp;
+					zram->num_active_comps++;
+				}
+			}
+			up_write(&zram->init_lock);
+			return err;
+		}
 		up_write(&zram->init_lock);
-		kfree(compressor);
-		pr_info("Can't change algorithm for initialized device\n");
-		return -EBUSY;
+		pr_info("comp_algorithm: switched to \"%s\"\n", compressor);
+		return 0;
 	}
 
 	comp_algorithm_set(zram, prio, compressor);

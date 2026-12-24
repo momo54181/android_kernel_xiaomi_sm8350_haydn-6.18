@@ -31,6 +31,7 @@
 #endif
 #include <linux/hash.h>
 #include <linux/susfs.h>
+#include <linux/proc_fs.h>
 #include "fuse/fuse_i.h"
 #include "mount.h"
 #if IS_ENABLED(CONFIG_SDCARD_FS)
@@ -398,6 +399,7 @@ void susfs_add_sus_path_loop(void __user **user_info) {
 	list_add_tail_rcu(&new_list->list, &LH_SUS_PATH_LOOP);
 	mutex_unlock(&susfs_mutex_lock_sus_path);
 	SUSFS_LOGI("target_pathname: '%s', is successfully added to LH_SUS_PATH_LOOP\n", new_list->target_pathname);
+	susfs_run_sus_path_loop();
 	info.err = 0;
 out_copy_to_user:
 	if (copy_to_user(&((struct st_susfs_sus_path __user*)*user_info)->err, &info.err, sizeof(info.err))) {
@@ -406,12 +408,14 @@ out_copy_to_user:
 	SUSFS_LOGI("CMD_SUSFS_ADD_SUS_PATH_LOOP -> ret: %d\n", info.err);
 }
 
+static void susfs_run_sus_path_loop(void);
+
 static void susfs_run_sus_path_loop(void) {
 	struct st_susfs_sus_path_list *cursor = NULL;
 	struct path path;
 	struct inode *inode;
 	struct fuse_inode *fi = NULL;
-	const struct cred *saved = override_creds(ksu_cred);
+	const struct cred *saved = ksu_cred ? override_creds(ksu_cred) : NULL;
 	int srcu_idx = srcu_read_lock(&susfs_srcu_sus_path_loop);
 
 	list_for_each_entry_rcu(cursor, &LH_SUS_PATH_LOOP, list) {
@@ -444,17 +448,22 @@ static void susfs_run_sus_path_loop(void) {
 		}
 	}
 	srcu_read_unlock(&susfs_srcu_sus_path_loop, srcu_idx);
-	revert_creds(saved);
+	if (saved)
+		revert_creds(saved);
 }
 
 
-__attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode)
+__attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode, const struct qstr *name)
 {
 	uid_t uid = current_uid().val % 100000;
 	struct fuse_inode *fi = NULL;
 	bool hide_sdcardfs = false;
 
 	if (uid < 10000) {
+		return false;
+	}
+	if (!name || name->len != susfs_fake_qstr_name.len ||
+	    memcmp(name->name, susfs_fake_qstr_name.name, name->len)) {
 		return false;
 	}
 
@@ -2686,18 +2695,90 @@ void susfs_start_sdcard_monitor_fn(void) {
 //   so that we do not block there and reduce the risk of time side channel as much as possible.
 struct work_struct susfs_extra_works;
 static void susfs_run_extra_works(struct work_struct *work) {
-	if (!ksu_cred)
-		return;
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	susfs_run_sus_path_loop();
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 }
 
+#ifdef CONFIG_PROC_FS
+static int susfs_proc_version_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "%s\n", SUSFS_VERSION);
+	return 0;
+}
+
+static int susfs_proc_variant_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "%s\n", SUSFS_VARIANT);
+	return 0;
+}
+
+static int susfs_proc_features_show(struct seq_file *m, void *v)
+{
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+	seq_puts(m, "CONFIG_KSU_SUSFS_SUS_PATH\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+	seq_puts(m, "CONFIG_KSU_SUSFS_SUS_MOUNT\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
+	seq_puts(m, "CONFIG_KSU_SUSFS_SUS_KSTAT\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_SPOOF_UNAME
+	seq_puts(m, "CONFIG_KSU_SUSFS_SPOOF_UNAME\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_ENABLE_LOG
+	seq_puts(m, "CONFIG_KSU_SUSFS_ENABLE_LOG\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
+	seq_puts(m, "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
+	seq_puts(m, "CONFIG_KSU_SUSFS_OPEN_REDIRECT\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_SUS_MAP
+	seq_puts(m, "CONFIG_KSU_SUSFS_SUS_MAP\n");
+#endif
+#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+	seq_puts(m, "CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER\n");
+#endif
+	return 0;
+}
+
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+static int susfs_proc_sus_paths_show(struct seq_file *m, void *v)
+{
+	struct st_susfs_sus_path_list *cursor;
+	int n = 0;
+
+	mutex_lock(&susfs_mutex_lock_sus_path);
+	list_for_each_entry(cursor, &LH_SUS_PATH_LOOP, list) {
+		seq_printf(m, "%d %s\n", ++n, cursor->target_pathname);
+	}
+	mutex_unlock(&susfs_mutex_lock_sus_path);
+	return 0;
+}
+#endif
+#endif
+
 /* susfs_init */
-void susfs_init(void) {\
+void susfs_init(void) {
 	SUSFS_LOGI("Initializing susfs_extra_works\n");
 	INIT_WORK(&susfs_extra_works, susfs_run_extra_works);
-	SUSFS_LOGI("susfs is initialized! version: " SUSFS_VERSION " \n");
+#ifdef CONFIG_PROC_FS
+	{
+		struct proc_dir_entry *susfs_dir = proc_mkdir("susfs", NULL);
+		if (susfs_dir) {
+			proc_create_single("version", 0444, susfs_dir, susfs_proc_version_show);
+			proc_create_single("variant", 0444, susfs_dir, susfs_proc_variant_show);
+			proc_create_single("features", 0444, susfs_dir, susfs_proc_features_show);
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+			proc_create_single("sus_paths", 0444, susfs_dir, susfs_proc_sus_paths_show);
+#endif
+		}
+	}
+#endif
+	pr_info("susfs: initialized! version: %s\n", SUSFS_VERSION);
 }
 
 /* No module exit is needed becuase it should never be a loadable kernel module */
