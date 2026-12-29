@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 src=$PWD
-export PATH="${TOOLCHAIN_BIN:-/run/media/momo5418/Data/Android/kernel/kernel_workspace/clang-aosp/bin}:$PATH"
+# clang 22.0.2 (same prebuilt Kleaf uses for the GKI 6.18 build; madrid is
+# built with clang 22.0.1).
+export PATH="${TOOLCHAIN_BIN:-/run/media/momo5418/Data/kleaf-ws/prebuilts/clang/host/linux-x86/clang-r596125/bin}:$PATH"
 out=${OUT_DIR:-/home/momo5418/kernel/out}
 # KernelSU-patched boot image (init/init.real + kernelsu.ko), 2026-12-29.
 stock=${CLEAN_BOOT:-$src/../../refs/haydn-boot-ksu/boot_a-ksu-20261229.img}
