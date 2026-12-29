@@ -27,6 +27,7 @@ load(
     "kernel_abi",
     "kernel_build",
     "kernel_compile_commands",
+    "kernel_module",
     "kernel_kythe",
     "kernel_module_group",
     "kernel_modules_install",
@@ -3689,6 +3690,8 @@ kernel_build(
     ],
     arch = "arm64",
     defconfig = "arch/arm64/configs/haydn_defconfig",
+    # Image.gz + every in-tree module (all vendor groups that the kernel
+    # Makefile reaches, including techpack/display from techpack/Kbuild).
     make_goals = [
         "Image.gz",
         "modules",
@@ -3696,4 +3699,64 @@ kernel_build(
     makefile = ":Makefile",
     post_defconfig_fragments = ["arch/arm64/configs/haydn_vendor.config"],
     visibility = ["//visibility:public"],
+)
+
+# ---------------------------------------------------------------------------
+# haydn vendor module groups that the kernel Makefile does NOT reach, built
+# out-of-tree against :haydn_aarch64 like build.sh's M= loop.  The other 29
+# groups are part of the in-tree build (techpack/Kbuild now pulls in
+# techpack/display, which is what provides the mi_disp_* symbols).
+# ---------------------------------------------------------------------------
+kernel_module(
+    name = "haydn_mod_techpack_video_msm",
+    srcs = glob(["techpack/video/msm/**"]),
+    makefile = ["techpack/video/msm/Makefile"],
+    outs = ["msm-vidc.ko"],
+    kernel_build = ":haydn_aarch64",
+)
+kernel_module(
+    name = "haydn_mod_techpack_camera_venus",
+    srcs = glob(["techpack/camera_venus/**"]),
+    makefile = ["techpack/camera_venus/Makefile"],
+    outs = ["camera.ko"],
+    kernel_build = ":haydn_aarch64",
+    deps = [
+        ":haydn_mod_techpack_video_msm",
+    ],
+)
+kernel_module(
+    name = "haydn_mod_techpack_datarmnet_core",
+    srcs = glob(["techpack/datarmnet/core/**"]),
+    makefile = ["techpack/datarmnet/core/Makefile"],
+    outs = ["rmnet_core.ko", "rmnet_ctl.ko"],
+    kernel_build = ":haydn_aarch64",
+    deps = [
+        ":haydn_mod_techpack_video_msm",
+        ":haydn_mod_techpack_camera_venus",
+    ],
+)
+kernel_module(
+    name = "haydn_mod_techpack_datarmnet_ext_offload",
+    srcs = glob(["techpack/datarmnet-ext/offload/**"]),
+    makefile = ["techpack/datarmnet-ext/offload/Makefile"],
+    outs = ["rmnet_offload.ko"],
+    kernel_build = ":haydn_aarch64",
+    deps = [
+        ":haydn_mod_techpack_video_msm",
+        ":haydn_mod_techpack_camera_venus",
+        ":haydn_mod_techpack_datarmnet_core",
+    ],
+)
+kernel_module(
+    name = "haydn_mod_techpack_datarmnet_ext_shs",
+    srcs = glob(["techpack/datarmnet-ext/shs/**"]),
+    makefile = ["techpack/datarmnet-ext/shs/Makefile"],
+    outs = ["rmnet_shs.ko"],
+    kernel_build = ":haydn_aarch64",
+    deps = [
+        ":haydn_mod_techpack_video_msm",
+        ":haydn_mod_techpack_camera_venus",
+        ":haydn_mod_techpack_datarmnet_core",
+        ":haydn_mod_techpack_datarmnet_ext_offload",
+    ],
 )
