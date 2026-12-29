@@ -85,6 +85,15 @@ for group in "${groups[@]}"; do
         extra_syms=${extra_syms:+$extra_syms }$symvers
     fi
 done
+# In-tree modules that madrid's GKI system_dlkm also ships: the 802.15.4
+# stack plus its CRC helper.  They are produced by the main kernel build, not
+# by the M= groups above, and would otherwise be left out of the image.
+mkdir -p "$run/vendor/gki"
+for m in crc-ccitt 6lowpan ieee802154 ieee802154_socket ieee802154_6lowpan mac802154; do
+    ko=$(find "$out/core" -name "$m.ko" -print -quit)
+    [[ -n $ko ]] || { echo "missing in-tree module: $m"; exit 1; }
+    cp "$ko" "$run/vendor/gki/"
+done
 # The packer rejects missing, extra, duplicate or dependency-inverted entries.
 printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko governor_gpubw_mon.ko synx-driver.ko ir-spi.ko nfc_i2c.ko xiaomifp.ko fpc1020_tee.ko \
     qti_amoled_ecm.ko qti_battery_charger.ko qcom-spmi-wled.ko leds-qti-flash.ko \
@@ -106,6 +115,8 @@ printf '%s\n' msm_drm.ko msm-vidc.ko msm_kgsl.ko governor_msm_adreno_tz.ko gover
     machine_dlkm.ko native_dlkm.ko adsp_loader_dlkm.ko hdmi_dlkm.ko stub_dlkm.ko \
     camera.ko rmnet_ctl.ko rmnet_core.ko rmnet_offload.ko rmnet_shs.ko \
     ntfs3.ko \
+    crc-ccitt.ko 6lowpan.ko ieee802154.ko ieee802154_socket.ko \
+    ieee802154_6lowpan.ko mac802154.ko \
     > "$run/vendor/load.order"
 python3 -B scripts/haydn/pack.py "$out/core" "$stock" "$vendor" "$run/dist" "$run/vendor"
 echo "Verified image pair: $run/dist"
