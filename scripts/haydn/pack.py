@@ -304,7 +304,7 @@ def stage(build, root, dest, release, temp):
             for symbol, crc in versions(ko, '--show-exports').items():
                 require(symbol not in providers, f'duplicate export {symbol}')
                 providers[symbol] = (crc, name)
-        run(build / 'scripts/sign-file', 'sha256', build / 'certs/signing_key.pem',
+        run(build / 'scripts/sign-file', 'sha1', build / 'certs/signing_key.pem',
             build / 'certs/signing_key.x509', ko)
         verify_signature(ko, cert, temp)
         info = {k: run('modinfo', '-F', k, ko) for k in ('name','vermagic','alias','depends','signer')}
