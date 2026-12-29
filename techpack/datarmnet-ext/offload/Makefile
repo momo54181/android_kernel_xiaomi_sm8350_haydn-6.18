@@ -9,7 +9,9 @@
 ifneq ($(KERNEL_SRC),)
 .PHONY: all modules modules_install clean
 all modules modules_install clean:
-	$(MAKE) -C $(KERNEL_SRC) M=$(M) O=$(O) MO=$(MO) $(MAKECMDGOALS)
+	$(MAKE) -C $(KERNEL_SRC) M=$(M) O=$(O) MO=$(MO) \
+		$(if $(wildcard $(MO)/Module.symvers),KBUILD_EXTRA_SYMBOLS=$(MO)/Module.symvers) \
+		$(MAKECMDGOALS)
 else
 include Kbuild
 endif
