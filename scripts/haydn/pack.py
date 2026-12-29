@@ -354,7 +354,7 @@ def stage(build, root, dest, release, temp):
 def main(build, clean_boot, original_vendor_boot, new_dist, module_root):
     require(not os.path.lexists(new_dist), 'destination must be new')
     config = set((build / '.config').read_text().splitlines())
-    for key in ['ARM64_4K_PAGES', 'MODULES', 'MODVERSIONS', 'MODULE_SIG', 'MODULE_SIG_SHA256']:
+    for key in ['ARM64_4K_PAGES', 'MODULES', 'MODVERSIONS', 'MODULE_SIG', 'MODULE_SIG_SHA1']:
         require(f'CONFIG_{key}=y' in config, f'missing CONFIG_{key}')
     release = (build / 'include/config/kernel.release').read_text().strip()
     require(release.startswith('6.18.'), 'wrong module directory version')
