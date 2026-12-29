@@ -107,8 +107,44 @@ def replace_record_data(raw, target, data):
             out.extend(raw[start:offset])
     raise ValueError("missing newc trailer")
 
+# 5.4-era leftovers at the top of the vendor ramdisk: the old msm_drm.ko and
+# its module metadata.  The 6.18 modules live in lib/modules/6.18/.
+STALE_5_4 = frozenset((
+    'lib/modules/msm_drm.ko',
+    'lib/modules/modules.alias',
+    'lib/modules/modules.dep',
+    'lib/modules/modules.load',
+    'lib/modules/modules.softdep',
+))
+
+
+def strip_records(raw, prefix):
+    """Drop every newc entry at or below prefix (the stale 5.4 modules)."""
+    out, offset, dropped = bytearray(), 0, 0
+    while offset + 110 <= len(raw):
+        start = offset
+        require(raw[start:start+6] == b'070701', 'bad newc header')
+        fields = [int(raw[i:i+8], 16) for i in range(start + 6, start + 110, 8)]
+        end = start + 110 + fields[11]
+        path = raw[start + 110:end]
+        require(path.endswith(b'\0') and b'\0' not in path[:-1], 'bad newc name')
+        name = path[:-1].decode()
+        begin = align(end, 4)
+        offset = align(begin + fields[6], 4)
+        require(offset <= len(raw), 'truncated newc record')
+        if name == 'TRAILER!!!':
+            out.extend(raw[start:offset])
+            return bytes(out), dropped
+        if name == prefix or name.startswith(prefix + '/') or name in STALE_5_4:
+            dropped += 1
+            continue
+        out.extend(raw[start:offset])
+    raise ValueError('missing newc trailer')
+
+
 def vendor_archive(ramdisk, modules):
-    raw = gzip.decompress(ramdisk)
+    raw, dropped = strip_records(gzip.decompress(ramdisk), 'lib/modules/5.4-gki')
+    print(f'dropped {dropped} stale 5.4 module records')
     entries, pos, trailer, inode = records(raw)
     require('lib/modules' in entries and MODULE_DIR not in entries, 'unexpected vendor layout')
     result = bytearray(raw[:pos])
