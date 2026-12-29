@@ -5,4 +5,5 @@ kernel_module(
     srcs = glob(["**"]),
     outs = ["camera.ko"],
     kernel_build = "//common:haydn_aarch64",
+    visibility = ["//visibility:public"],
 )

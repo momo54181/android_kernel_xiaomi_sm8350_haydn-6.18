@@ -5,4 +5,5 @@ kernel_module(
     srcs = glob(["**"]),
     outs = ["rmnet_core.ko", "rmnet_ctl.ko"],
     kernel_build = "//common:haydn_aarch64",
+    visibility = ["//visibility:public"],
 )
