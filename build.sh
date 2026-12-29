@@ -17,7 +17,7 @@ rev=$(git rev-parse HEAD)
 #   6.18.65-android17-5-g<sha>-abogki<build>-4k
 # -android17-5 comes from CONFIG_LOCALVERSION, the rest from LOCALVERSION.
 gki_build=${GKI_BUILD_NUMBER:-576585092}
-args=(ARCH=arm64 LLVM=1 LLVM_IAS=1 KBUILD_GENDWARFKSYMS_STABLE=1 LOCALVERSION="-g${rev:0:12}-abogki${gki_build}-4k")
+args=(ARCH=arm64 LLVM=1 LLVM_IAS=1 KBUILD_GENDWARFKSYMS_STABLE=1 LOCALVERSION="-g${rev:0:12}-abogki${gki_build}")
 core=(make "${args[@]}" O="$out/core")
 jobs=${JOBS:-7}
 groups=(
