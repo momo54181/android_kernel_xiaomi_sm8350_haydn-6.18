@@ -155,6 +155,7 @@ filegroup(
             "BUILD.bazel",
             "**/*.bzl",
             ".git/**",
+            "out/**",
 
             # ctag files
             "tags",
@@ -3671,3 +3672,28 @@ pkg_zip(
 exports_files([
     "Makefile",
 ])
+
+# ---------------------------------------------------------------------------
+# Haydn (Redmi K40 Pro+ / SM8350) — standalone vendor kernel, no GKI split.
+# Build with:
+#   tools/bazel build //common:haydn_aarch64 --allow_undeclared_modules
+# ---------------------------------------------------------------------------
+kernel_build(
+    name = "haydn_aarch64",
+    srcs = [":common_kernel_sources"],
+    # haydn_vendor.config intentionally overrides many haydn_defconfig entries
+    # (KASAN, DEBUG_FS, ...); the strict Kleaf check is for GKI fragments only.
+    check_defconfig = "disabled",
+    outs = [
+        "Image.gz",
+    ],
+    arch = "arm64",
+    defconfig = "arch/arm64/configs/haydn_defconfig",
+    make_goals = [
+        "Image.gz",
+        "modules",
+    ],
+    makefile = ":Makefile",
+    post_defconfig_fragments = ["arch/arm64/configs/haydn_vendor.config"],
+    visibility = ["//visibility:public"],
+)
