@@ -5,14 +5,19 @@ cd "$(dirname "$0")"
 src=$PWD
 export PATH="${TOOLCHAIN_BIN:-/run/media/momo5418/Data/Android/kernel/kernel_workspace/clang-aosp/bin}:$PATH"
 out=${OUT_DIR:-/home/momo5418/kernel/out}
-stock=${CLEAN_BOOT:-$src/../../refs/haydn-boot-ksu/boot_a-ksu.img}
+# KernelSU-patched boot image (init/init.real + kernelsu.ko), 2026-12-29.
+stock=${CLEAN_BOOT:-$src/../../refs/haydn-boot-ksu/boot_a-ksu-20261229.img}
 vendor=${VENDOR_BOOT:-/run/media/momo5418/Data-ext4/haydn-gki-618/r3/vendor_boot_a-original.img}
 [[ $out = /* && $out != / && -f $stock && -f $vendor ]] || exit 2
 mkdir -p "$out/core"
 out=$(realpath "$out")
 rev=$(git rev-parse HEAD)
 # Keep the board release free of build labels. Do not override compiler metadata.
-args=(ARCH=arm64 LLVM=1 LLVM_IAS=1 KBUILD_GENDWARFKSYMS_STABLE=1 LOCALVERSION="-g${rev:0:12}")
+# Release string layout follows the GKI/OEM kernel:
+#   6.18.65-android17-5-g<sha>-abogki<build>-4k
+# -android17-5 comes from CONFIG_LOCALVERSION, the rest from LOCALVERSION.
+gki_build=${GKI_BUILD_NUMBER:-576585092}
+args=(ARCH=arm64 LLVM=1 LLVM_IAS=1 KBUILD_GENDWARFKSYMS_STABLE=1 LOCALVERSION="-g${rev:0:12}-abogki${gki_build}-4k")
 core=(make "${args[@]}" O="$out/core")
 jobs=${JOBS:-7}
 groups=(
