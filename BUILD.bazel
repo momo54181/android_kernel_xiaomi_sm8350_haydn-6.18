@@ -3840,10 +3840,5 @@ kernel_module(
     makefile = ["techpack/datarmnet-ext/shs/Makefile"],
     outs = ["rmnet_shs.ko"],
     kernel_build = ":haydn_aarch64",
-    deps = [
-        ":haydn_mod_techpack_video_msm",
-        ":haydn_mod_techpack_camera_venus",
-        ":haydn_mod_techpack_datarmnet_core",
-        ":haydn_mod_techpack_datarmnet_ext_offload",
-    ],
+    deps = [":haydn_mod_techpack_datarmnet_core"],
 )
