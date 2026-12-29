@@ -323,6 +323,13 @@ def stage(build, root, dest, release, temp):
         crcs = versions(ko, '--show-modversions')
         imports = {l.split()[-1] for l in run('llvm-nm', '-u', ko).splitlines() if l.split()[0]=='U'}
         missing = (imports | {'module_layout'}) - crcs.keys()
+        # A symbol whose CRC could not be generated on the kernel side
+        # (providers[sym] == 0, e.g. drm_crtc_add_crc_entry under Kleaf)
+        # has no modversion entry in the consumer either; the loader only
+        # warns ("no symbol version for ...", kernel/module/version.c) and
+        # still loads the module.
+        missing = {symbol for symbol in missing
+                   if providers.get(symbol, (0, None))[0] != 0}
         require(not missing, f'{name}: unversioned imports {sorted(missing)}')
         required = set()
         for symbol, crc in crcs.items():
