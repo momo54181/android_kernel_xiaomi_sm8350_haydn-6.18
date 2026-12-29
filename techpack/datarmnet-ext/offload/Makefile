@@ -9,7 +9,7 @@
 ifneq ($(KERNEL_SRC),)
 .PHONY: all modules modules_install clean
 all modules modules_install clean:
-	$(MAKE) -C $(KERNEL_SRC) M=$(CURDIR) O=$(O) $(MAKECMDGOALS)
+	$(MAKE) -C $(KERNEL_SRC) M=$(M) O=$(O) MO=$(MO) $(MAKECMDGOALS)
 else
 include Kbuild
 endif
