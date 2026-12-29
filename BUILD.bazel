@@ -3816,9 +3816,6 @@ kernel_module(
     makefile = ["techpack/camera_venus/Makefile"],
     outs = ["camera.ko"],
     kernel_build = ":haydn_aarch64",
-    deps = [
-        ":haydn_mod_techpack_video_msm",
-    ],
 )
 kernel_module(
     name = "haydn_mod_techpack_datarmnet_core",
@@ -3826,10 +3823,6 @@ kernel_module(
     makefile = ["techpack/datarmnet/core/Makefile"],
     outs = ["rmnet_core.ko", "rmnet_ctl.ko"],
     kernel_build = ":haydn_aarch64",
-    deps = [
-        ":haydn_mod_techpack_video_msm",
-        ":haydn_mod_techpack_camera_venus",
-    ],
 )
 kernel_module(
     name = "haydn_mod_techpack_datarmnet_ext_offload",
@@ -3837,11 +3830,9 @@ kernel_module(
     makefile = ["techpack/datarmnet-ext/offload/Makefile"],
     outs = ["rmnet_offload.ko"],
     kernel_build = ":haydn_aarch64",
-    deps = [
-        ":haydn_mod_techpack_video_msm",
-        ":haydn_mod_techpack_camera_venus",
-        ":haydn_mod_techpack_datarmnet_core",
-    ],
+    # rmnet_offload imports from rmnet_core; Kleaf allows a single
+    # kernel_module dependency per target.
+    deps = [":haydn_mod_techpack_datarmnet_core"],
 )
 kernel_module(
     name = "haydn_mod_techpack_datarmnet_ext_shs",
